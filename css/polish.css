@@ -1,1 +1,3633 @@
-/* */
+/* Silk & Lacquer polish — global chrome and home screen
+   Loaded after css/style.css. Pure CSS, light + dark themes. */
+
+:root {
+  --gold-hair: rgba(233, 185, 90, 0.72);
+  --gold-soft-hair: rgba(233, 185, 90, 0.42);
+  --gold-bright: #f5d384;
+  --silk-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 2 64 32' fill='none' stroke='%235a2f14' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M12.21 2.42A24 24 0 0 1 51.79 2.42M19.2 6.4A16 16 0 0 1 44.8 6.4M25.03 12.07A8 8 0 0 1 38.97 12.07M-27.87 16.27A32 32 0 0 1 27.87 16.27M-19.79 18.42A24 24 0 0 1 19.79 18.42M-12.8 22.4A16 16 0 0 1 12.8 22.4M-6.97 28.07A8 8 0 0 1 6.97 28.07M36.13 16.27A32 32 0 0 1 91.87 16.27M44.21 18.42A24 24 0 0 1 83.79 18.42M51.2 22.4A16 16 0 0 1 76.8 22.4M57.03 28.07A8 8 0 0 1 70.97 28.07M4.13 32.27A32 32 0 0 1 59.87 32.27M12.21 34.42A24 24 0 0 1 51.79 34.42M19.2 38.4A16 16 0 0 1 44.8 38.4M-27.87 48.27A32 32 0 0 1 27.87 48.27M36.13 48.27A32 32 0 0 1 91.87 48.27'/%3E%3C/svg%3E");
+  --blossom-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 16' fill='none'%3E%3Cg fill='%23b57d1e'%3E%3Ccircle cx='9' cy='4.6' r='2.15'/%3E%3Ccircle cx='12.2' cy='6.9' r='2.15'/%3E%3Ccircle cx='11' cy='10.7' r='2.15'/%3E%3Ccircle cx='7' cy='10.7' r='2.15'/%3E%3Ccircle cx='5.8' cy='6.9' r='2.15'/%3E%3C/g%3E%3Ccircle cx='9' cy='8' r='1.15' fill='%23fff6dc'/%3E%3Cpath d='M18.3 8 20 6.3 21.7 8 20 9.7Z' fill='%23d49b35'/%3E%3Cpath d='M25 7.3 114 8 25 8.7Z' fill='%23c48e2c' fill-opacity='0.78'/%3E%3C/svg%3E");
+}
+
+:root[data-theme=dark] {
+  --gold-hair: rgba(233, 185, 90, 0.64);
+  --gold-soft-hair: rgba(233, 185, 90, 0.34);
+  --silk-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 2 64 32' fill='none' stroke='%23e9b95a' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M12.21 2.42A24 24 0 0 1 51.79 2.42M19.2 6.4A16 16 0 0 1 44.8 6.4M25.03 12.07A8 8 0 0 1 38.97 12.07M-27.87 16.27A32 32 0 0 1 27.87 16.27M-19.79 18.42A24 24 0 0 1 19.79 18.42M-12.8 22.4A16 16 0 0 1 12.8 22.4M-6.97 28.07A8 8 0 0 1 6.97 28.07M36.13 16.27A32 32 0 0 1 91.87 16.27M44.21 18.42A24 24 0 0 1 83.79 18.42M51.2 22.4A16 16 0 0 1 76.8 22.4M57.03 28.07A8 8 0 0 1 70.97 28.07M4.13 32.27A32 32 0 0 1 59.87 32.27M12.21 34.42A24 24 0 0 1 51.79 34.42M19.2 38.4A16 16 0 0 1 44.8 38.4M-27.87 48.27A32 32 0 0 1 27.87 48.27M36.13 48.27A32 32 0 0 1 91.87 48.27'/%3E%3C/svg%3E");
+  --blossom-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 16' fill='none'%3E%3Cg fill='%23e9b95a'%3E%3Ccircle cx='9' cy='4.6' r='2.15'/%3E%3Ccircle cx='12.2' cy='6.9' r='2.15'/%3E%3Ccircle cx='11' cy='10.7' r='2.15'/%3E%3Ccircle cx='7' cy='10.7' r='2.15'/%3E%3Ccircle cx='5.8' cy='6.9' r='2.15'/%3E%3C/g%3E%3Ccircle cx='9' cy='8' r='1.15' fill='%232d1a16'/%3E%3Cpath d='M18.3 8 20 6.3 21.7 8 20 9.7Z' fill='%23f5d384'/%3E%3Cpath d='M25 7.3 114 8 25 8.7Z' fill='%23e9b95a' fill-opacity='0.78'/%3E%3C/svg%3E");
+}
+
+/* ---------- Silk page background across all zones ---------- */
+body {
+  background-color: var(--z2);
+  background-image:
+    var(--silk-pattern),
+    linear-gradient(170deg, var(--z1), var(--z2));
+  background-size: 72px 36px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-attachment: scroll, fixed;
+}
+
+/* ---------- Focus rings ---------- */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+:root[data-theme=dark] :focus-visible,
+.top :focus-visible,
+.tabs :focus-visible,
+.primary:focus-visible,
+.advice:focus-visible,
+.zone:focus-visible,
+.chapter .links a:first-child:focus-visible {
+  outline-color: var(--gold-bright);
+}
+
+/* ---------- Top lacquer bar & brand ---------- */
+.top {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bar) 94%, #fff 6%) 0%,
+    var(--bar) 54%,
+    color-mix(in srgb, var(--bar) 74%, #120403 26%) 100%
+  );
+  border-bottom: 1px solid var(--gold-hair);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 240, 200, 0.14),
+    0 4px 16px -4px color-mix(in srgb, var(--bar) 52%, transparent);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 0;
+  font: 700 28px/1 Charm, serif;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 6px rgba(18, 5, 3, 0.5);
+}
+
+.brand::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: linear-gradient(135deg, #fff1c2, #e9b95a);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1.5px rgba(233, 185, 90, 0.35);
+}
+
+.top .iconbtn {
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 12px;
+  color: #fcebd2;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out, transform 0.12s ease-out;
+}
+
+.top .iconbtn:hover {
+  background: rgba(233, 185, 90, 0.15);
+  color: var(--gold-bright);
+}
+
+/* ---------- Bottom lacquer tab bar ---------- */
+.tabs {
+  background: linear-gradient(
+    180deg,
+    var(--bar) 0%,
+    color-mix(in srgb, var(--bar) 72%, #100403 28%) 100%
+  );
+  border-top: 1px solid var(--gold-hair);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.14),
+    0 -6px 20px -6px color-mix(in srgb, var(--bar) 48%, transparent);
+}
+
+.tabs a {
+  position: relative;
+  min-width: 0;
+  padding: 2px 2px 0;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
+  color: #f7e3c8;
+  transition: color 0.16s ease-out, transform 0.12s ease-out;
+}
+
+.tabs a svg {
+  width: 23px;
+  height: 23px;
+  transition: transform 0.16s ease-out, fill 0.16s ease-out;
+}
+
+.tabs a[aria-current] {
+  color: #ffe39e;
+  font-weight: 700;
+}
+
+.tabs a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 30px;
+  height: 2.5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #e9b95a, #fff0be, #e9b95a);
+}
+
+.tabs a[aria-current] svg {
+  fill: rgba(233, 185, 90, 0.24);
+  stroke: #ffe39e;
+  transform: translateY(-1px);
+}
+
+/* ---------- Buttons (lacquer primary & warm paper secondary) ---------- */
+button:not(.iconbtn):not(.quiet):not(.topic):not(.peek):not(.ans):not(.num):not(.ok):not(.err):not(.on):not(.primary):not([data-to]),
+.btn:not(.primary) {
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 32%, var(--line));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 3px 10px -4px color-mix(in srgb, var(--h, var(--fill)) 24%, transparent);
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out, background-color 0.16s ease-out;
+}
+
+:root[data-theme=dark] button:not(.iconbtn):not(.quiet):not(.topic):not(.peek):not(.ans):not(.num):not(.ok):not(.err):not(.on):not(.primary):not([data-to]),
+:root[data-theme=dark] .btn:not(.primary) {
+  box-shadow:
+    inset 0 1px 0 rgba(233, 185, 90, 0.14),
+    0 3px 10px -4px rgba(0, 0, 0, 0.4);
+}
+
+.primary {
+  min-height: 46px;
+  border-radius: 12px;
+  color: #fffaf0;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 68%, #160604 32%);
+  background: linear-gradient(
+    165deg,
+    var(--h, var(--fill)) 0%,
+    color-mix(in srgb, var(--h, var(--fill)) 68%, #140504 32%) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--gold-hair),
+    0 6px 16px -5px color-mix(in srgb, var(--h, var(--fill)) 46%, transparent);
+  text-shadow: 0 1px 2px rgba(18, 5, 3, 0.28);
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out, filter 0.16s ease-out;
+}
+
+button:not(:disabled):active,
+.btn:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Main section h2 with gold plum-blossom divider ---------- */
+section.wrap > h2,
+section.sheet > h2 {
+  font: 700 34px/1.22 Charm, "Be Vietnam Pro", serif;
+  margin: 38px 0 16px;
+  color: color-mix(in srgb, var(--bar) 45%, var(--ink) 55%);
+  letter-spacing: 0.01em;
+}
+
+:root[data-theme=dark] section.wrap > h2,
+:root[data-theme=dark] section.sheet > h2 {
+  color: var(--gold-bright);
+}
+
+section.wrap > h2::after,
+section.sheet > h2::after {
+  content: "";
+  display: block;
+  width: 112px;
+  height: 15px;
+  margin-top: 5px;
+  background: var(--blossom-divider) left center / contain no-repeat;
+}
+
+/* ---------- Home hero (.intro & .exam) ---------- */
+.intro picture::after {
+  height: 34%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--z1) 72%, transparent) 64%,
+    var(--z1) 100%
+  );
+}
+
+.intro-text {
+  margin-top: -38px;
+  padding: 0 18px 4px;
+}
+
+.intro h1 {
+  font-size: 58px;
+  line-height: 1.12;
+  margin-bottom: 10px;
+  color: #8c1c16;
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--z1) 80%, transparent);
+}
+
+:root[data-theme=dark] .intro h1 {
+  color: var(--gold-bright);
+  text-shadow: 0 2px 14px rgba(18, 5, 3, 0.72);
+}
+
+.intro-text > p:not(.exam) {
+  font-size: 16.5px;
+  line-height: 1.6;
+  max-width: 36ch;
+}
+
+.exam {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #8b1e16;
+  background: color-mix(in srgb, var(--card) 86%, var(--z1));
+  border: 1px solid var(--gold-hair);
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--fill) 28%, transparent);
+}
+
+.exam::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: #e9b95a;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(233, 185, 90, 0.28);
+}
+
+:root[data-theme=dark] .exam {
+  color: var(--gold-bright);
+  background: color-mix(in srgb, var(--card) 86%, #120504);
+  border-color: var(--gold-soft-hair);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+.intro .flex {
+  gap: 10px;
+}
+
+.intro .btn {
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 16px;
+}
+
+/* ---------- Nine pearls on a gold silk thread ---------- */
+.progress {
+  margin: 4px 0 20px;
+}
+
+.progress p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.pearls {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(5px, 2.2vw, 10px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 12px;
+  padding: 7px 18px;
+}
+
+.pearls::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 185, 90, 0.85) 8%,
+    #f6d98c 50%,
+    rgba(233, 185, 90, 0.85) 92%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 2px rgba(112, 62, 12, 0.26);
+  pointer-events: none;
+}
+
+.pearls i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(19px, 5.6vw, 22px);
+  height: clamp(19px, 5.6vw, 22px);
+  border-radius: 50%;
+  opacity: 1;
+  border: 1.5px solid color-mix(in srgb, var(--gold) 48%, var(--muted));
+  background: radial-gradient(
+    circle at 36% 30%,
+    color-mix(in srgb, var(--card) 92%, var(--z1)),
+    color-mix(in srgb, var(--line) 68%, var(--z1))
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(42, 20, 10, 0.14),
+    0 1px 2px rgba(255, 250, 240, 0.45);
+}
+
+:root[data-theme=dark] .pearls i:not(.on) {
+  border-color: rgba(233, 185, 90, 0.42);
+  background: radial-gradient(circle at 36% 30%, #4b2b22, #25130f);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+
+.pearls .on {
+  border: 1.5px solid #e9b95a;
+  background:
+    radial-gradient(circle at 30% 25%, #ffffff 0%, rgba(255, 255, 255, 0.88) 15%, transparent 34%),
+    radial-gradient(circle at 75% 78%, rgba(246, 212, 150, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 38% 34%, #fffef9 0%, #faefd8 42%, #e4c181 78%, #b37d2e 100%);
+  box-shadow:
+    inset -2px -2px 4px rgba(132, 78, 16, 0.36),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.9),
+    0 0 0 2px rgba(233, 185, 90, 0.28),
+    0 3px 8px -1px color-mix(in srgb, var(--fill) 30%, rgba(92, 46, 12, 0.32));
+  transform: scale(1.1);
+}
+
+/* ---------- Lacquer advice callout ---------- */
+.advice {
+  position: relative;
+  display: block;
+  margin: 22px 0;
+  padding: 15px 44px 15px 18px;
+  min-height: 58px;
+  border-radius: 16px;
+  color: #fffaf0;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 68%, #160604 32%);
+  background: linear-gradient(
+    155deg,
+    var(--h, var(--fill)) 0%,
+    color-mix(in srgb, var(--h, var(--fill)) 66%, #140504 34%) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--gold-hair),
+    0 10px 22px -8px color-mix(in srgb, var(--h, var(--fill)) 46%, transparent);
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out;
+}
+
+.advice::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--gold-bright);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.advice b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #fffdf6;
+}
+
+.advice span {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #fcebd2;
+}
+
+.advice:active {
+  transform: scale(0.985);
+}
+
+/* ---------- Zone portrait cards (.zones / .zone) ---------- */
+.zones {
+  gap: 14px;
+  padding: 6px 18px 20px;
+}
+
+.zone {
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--c) 76%, #e9b95a 24%);
+  box-shadow:
+    0 12px 26px -8px color-mix(in srgb, var(--c) 46%, transparent),
+    0 3px 8px -2px color-mix(in srgb, var(--c) 24%, transparent);
+  transition: transform 0.16s ease-out, box-shadow 0.18s ease-out;
+}
+
+.zone::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 2;
+  border-radius: 14px;
+  border: 1px solid rgba(233, 185, 90, 0.65);
+  pointer-events: none;
+}
+
+.zone span {
+  z-index: 1;
+  padding: 58px 16px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #fcecd4;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--c) 82%, #120504 18%) 56%,
+    color-mix(in srgb, var(--c) 64%, #120504 36%) 100%
+  );
+}
+
+.zone b {
+  font: 700 31px/1.18 Charm, serif;
+  color: #fff8ea;
+  text-shadow: 0 2px 10px rgba(16, 4, 2, 0.55);
+  margin-bottom: 2px;
+}
+
+.zone:active {
+  transform: scale(0.985);
+}
+
+/* ---------- Chapter cards (.chapters / .chapter / .cover / .links) ---------- */
+.chapters {
+  gap: 22px;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--h) 34%, var(--line));
+  box-shadow:
+    0 10px 24px -10px color-mix(in srgb, var(--h) 30%, transparent),
+    0 2px 6px -1px color-mix(in srgb, var(--h) 12%, transparent);
+}
+
+:root[data-theme=dark] .chapter {
+  border-color: color-mix(in srgb, var(--h) 46%, var(--line));
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.55),
+    0 2px 8px -2px color-mix(in srgb, var(--h) 22%, transparent);
+}
+
+.chapter .cover {
+  border-bottom: 1.5px solid var(--gold-hair);
+}
+
+.chapter .cover:focus-visible {
+  outline-offset: -3px;
+}
+
+.chapter .cover::after {
+  inset: 48% 0 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--h) 80%, #120504 20%) 66%,
+    color-mix(in srgb, var(--h) 62%, #120504 38%) 100%
+  );
+}
+
+.chapter h3 {
+  inset: auto 16px 11px;
+  font: 700 28px/1.22 Charm, serif;
+  color: #fff9ef;
+  text-shadow: 0 2px 10px rgba(16, 4, 2, 0.58);
+}
+
+.chapter .cover em {
+  top: 11px;
+  right: 11px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b1506;
+  background: linear-gradient(160deg, #fae2a3, #dfae4e);
+  border: 1px solid rgba(255, 249, 228, 0.78);
+  box-shadow: 0 3px 10px rgba(20, 8, 3, 0.36);
+}
+
+.chapter > p {
+  margin: 14px 16px 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.chapter .links {
+  margin-top: auto;
+  gap: 7px;
+  padding: 0 12px 14px;
+}
+
+.chapter .links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  min-width: 0;
+  padding: 8px 4px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.chapter .links small {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.chapter .links a:first-child {
+  color: #fffaf0;
+  border: 1px solid color-mix(in srgb, var(--h) 68%, #160604 32%);
+  background: linear-gradient(
+    165deg,
+    var(--h) 0%,
+    color-mix(in srgb, var(--h) 68%, #140504 32%) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--gold-hair),
+    0 5px 12px -4px color-mix(in srgb, var(--h) 44%, transparent);
+}
+
+.chapter .links a:first-child small {
+  color: #fcebd2;
+}
+
+.chapter .links a:not(:first-child) {
+  color: var(--hue);
+  background: color-mix(in srgb, var(--h) 8%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h) 30%, var(--line));
+  box-shadow: 0 2px 6px -3px color-mix(in srgb, var(--h) 18%, transparent);
+}
+
+.chapter .links a:not(:first-child) small {
+  color: var(--muted);
+}
+
+:root[data-theme=dark] .chapter .links a:not(:first-child) {
+  background: color-mix(in srgb, var(--h) 16%, var(--card));
+  border-color: color-mix(in srgb, var(--h) 42%, var(--line));
+}
+
+.chapter .links a:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Zone hero banner ---------- */
+.zone-hero {
+  border-radius: 0 0 20px 20px;
+  border-bottom: 1.5px solid var(--gold-hair);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--bar) 46%, transparent);
+}
+
+.zone-hero::after {
+  inset: 52% 0 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--bar) 78%, #100403 22%) 60%,
+    color-mix(in srgb, var(--bar) 90%, #100403 10%) 100%
+  );
+}
+
+.zone-hero div {
+  inset: auto 18px 18px;
+}
+
+.zone-hero h1 {
+  font-size: 52px;
+  line-height: 1.14;
+  color: #fff8ea;
+  text-shadow: 0 2px 14px rgba(14, 4, 2, 0.65);
+}
+
+.zone-hero p {
+  margin-top: 5px;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 36ch;
+  color: #fcecd2;
+  text-shadow: 0 1px 6px rgba(14, 4, 2, 0.55);
+}
+
+/* ---------- Tablet & desktop refinements ---------- */
+@media (min-width: 620px) {
+  .zones {
+    padding: 4px 0 8px;
+  }
+}
+
+@media (min-width: 900px) {
+  .brand {
+    font-size: 30px;
+  }
+
+  .tabs {
+    background: none;
+    border-top: 0;
+    box-shadow: none;
+  }
+
+  .tabs a {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+    letter-spacing: 0;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .tabs a[aria-current]::before {
+    display: none;
+  }
+
+  .tabs a[aria-current] {
+    border-bottom: 2.5px solid #e9b95a;
+    color: #ffe39e;
+  }
+
+  .intro picture {
+    border-bottom: 1.5px solid var(--gold-hair);
+  }
+
+  .intro picture::after {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(
+      90deg,
+      rgba(44, 11, 8, 0.92) 10%,
+      rgba(44, 11, 8, 0.64) 34%,
+      transparent 52%
+    );
+  }
+
+  .intro-text {
+    margin-top: 0;
+    padding: 0;
+    color: #f8ecd9;
+  }
+
+  .intro-text > p:not(.exam) {
+    color: #f6e7d0;
+  }
+
+  .intro h1,
+  :root[data-theme=dark] .intro h1 {
+    font-size: 74px;
+    color: #fae09c;
+    text-shadow: 0 3px 18px rgba(16, 4, 2, 0.62);
+  }
+
+  .exam,
+  :root[data-theme=dark] .exam {
+    color: #f9dc96;
+    background: rgba(34, 10, 8, 0.72);
+    border-color: var(--gold-hair);
+    box-shadow: 0 4px 16px rgba(14, 4, 2, 0.35);
+  }
+
+  section.wrap > h2,
+  section.sheet > h2 {
+    font-size: 38px;
+  }
+
+  .zone-hero {
+    border-radius: 0 0 20px 20px;
+  }
+
+  .quiz .zone-hero {
+    border-radius: 20px;
+  }
+
+  .zone-hero h1 {
+    font-size: 70px;
+  }
+
+  .primary:not(:disabled):hover {
+    filter: brightness(1.06);
+    border-color: color-mix(in srgb, var(--h, var(--fill)) 55%, #e9b95a 45%);
+    box-shadow:
+      inset 0 0 0 1px rgba(246, 211, 128, 0.9),
+      0 9px 20px -5px color-mix(in srgb, var(--h, var(--fill)) 54%, transparent);
+  }
+
+  button:not(.iconbtn):not(.quiet):not(.topic):not(.peek):not(.ans):not(.num):not(.ok):not(.err):not(.on):not(.primary):not([data-to]):not(:disabled):hover,
+  .btn:not(.primary):hover {
+    border-color: color-mix(in srgb, var(--h, var(--fill)) 65%, #e9b95a 35%);
+    box-shadow: 0 6px 14px -5px color-mix(in srgb, var(--h, var(--fill)) 32%, transparent);
+  }
+
+  .zone:hover,
+  .advice:hover {
+    transform: translateY(-2px);
+  }
+
+  .chapter .links a:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top .iconbtn,
+  .tabs a,
+  .tabs a svg,
+  button,
+  .btn,
+  .primary,
+  .advice,
+  .zone,
+  .chapter .links a {
+    transition: none !important;
+  }
+}
+/* Silk & lacquer visual polish for reading, chapter list, formula sheet, archive & labs */
+
+/* ---------- Silk background & shared lacquer tokens (learn, lab, sheet zones only) ---------- */
+body[data-zone=learn],
+body[data-zone=lab],
+body[data-zone=sheet]{
+  --gold-line: #e9b95a;
+  --gold-ink: #c58c28;
+  --silk-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%236b3f1d' stroke-opacity='0.055' stroke-width='0.65'%3E%3Cpath d='M0 16A16 16 0 0 1 32 16M4.01 16.51A12 12 0 1 1 27.99 16.51M8.35 18.35A8 8 0 1 1 23.65 18.35M12 16A4 4 0 0 1 20 16'/%3E%3Cpath d='M-16 32A16 16 0 0 1 16 32M-11.99 32.51A12 12 0 1 1 11.99 32.51M-7.65 34.35A8 8 0 1 1 7.65 34.35M-4 32A4 4 0 0 1 4 32'/%3E%3Cpath d='M16 32A16 16 0 0 1 48 32M20.01 32.51A12 12 0 1 1 43.99 32.51M24.35 34.35A8 8 0 1 1 39.65 34.35M28 32A4 4 0 0 1 36 32'/%3E%3Cpath d='M-11.99 0.51A12 12 0 1 1 11.99 0.51M-7.65 2.35A8 8 0 1 1 7.65 2.35M20.01 0.51A12 12 0 1 1 43.99 0.51M24.35 2.35A8 8 0 1 1 39.65 2.35'/%3E%3C/g%3E%3C/svg%3E");
+  --plum-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='14' viewBox='0 0 132 14'%3E%3Cg fill='%23c58c28'%3E%3Ccircle cx='9' cy='3.7' r='2.1' fill-opacity='0.88'/%3E%3Ccircle cx='12.2' cy='6' r='2.1' fill-opacity='0.88'/%3E%3Ccircle cx='11' cy='9.7' r='2.1' fill-opacity='0.88'/%3E%3Ccircle cx='7' cy='9.7' r='2.1' fill-opacity='0.88'/%3E%3Ccircle cx='5.8' cy='6' r='2.1' fill-opacity='0.88'/%3E%3Ccircle cx='9' cy='7' r='1.35' fill='%23fff8e4'/%3E%3Cpath d='M21 5.1 23.2 7 21 8.9 18.8 7Z' fill-opacity='0.8'/%3E%3Ccircle cx='118' cy='7' r='1.1' fill-opacity='0.55'/%3E%3C/g%3E%3Cpath d='M25.5 7H114' stroke='%23c58c28' stroke-width='1.1' stroke-linecap='round' stroke-opacity='0.72'/%3E%3Cpath d='M121 7H130' stroke='%23c58c28' stroke-width='0.85' stroke-linecap='round' stroke-opacity='0.35'/%3E%3C/svg%3E");
+  --chalk-dust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23f3f0e6'%3E%3Ccircle cx='12' cy='18' r='0.7' opacity='0.05'/%3E%3Ccircle cx='44' cy='9' r='0.6' opacity='0.04'/%3E%3Ccircle cx='78' cy='26' r='0.8' opacity='0.045'/%3E%3Ccircle cx='27' cy='52' r='0.6' opacity='0.04'/%3E%3Ccircle cx='63' cy='46' r='0.9' opacity='0.035'/%3E%3Ccircle cx='86' cy='71' r='0.7' opacity='0.045'/%3E%3Ccircle cx='19' cy='81' r='0.8' opacity='0.04'/%3E%3Ccircle cx='52' cy='84' r='0.6' opacity='0.05'/%3E%3Cpath d='M6 34 Q48 26 90 38' stroke='%23f3f0e6' stroke-width='9' stroke-opacity='0.022' fill='none'/%3E%3Cpath d='M10 74 Q52 68 88 76' stroke='%23f3f0e6' stroke-width='7' stroke-opacity='0.018' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%238a5410' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--silk-tile), linear-gradient(170deg, var(--z1), var(--z2));
+  background-size: 64px 64px, auto;
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+:root[data-theme=dark] body[data-zone=learn],
+:root[data-theme=dark] body[data-zone=lab],
+:root[data-theme=dark] body[data-zone=sheet]{
+  --silk-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23e9b95a' stroke-opacity='0.055' stroke-width='0.65'%3E%3Cpath d='M0 16A16 16 0 0 1 32 16M4.01 16.51A12 12 0 1 1 27.99 16.51M8.35 18.35A8 8 0 1 1 23.65 18.35M12 16A4 4 0 0 1 20 16'/%3E%3Cpath d='M-16 32A16 16 0 0 1 16 32M-11.99 32.51A12 12 0 1 1 11.99 32.51M-7.65 34.35A8 8 0 1 1 7.65 34.35M-4 32A4 4 0 0 1 4 32'/%3E%3Cpath d='M16 32A16 16 0 0 1 48 32M20.01 32.51A12 12 0 1 1 43.99 32.51M24.35 34.35A8 8 0 1 1 39.65 34.35M28 32A4 4 0 0 1 36 32'/%3E%3Cpath d='M-11.99 0.51A12 12 0 1 1 11.99 0.51M-7.65 2.35A8 8 0 1 1 7.65 2.35M20.01 0.51A12 12 0 1 1 43.99 0.51M24.35 2.35A8 8 0 1 1 39.65 2.35'/%3E%3C/g%3E%3C/svg%3E");
+  --plum-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='14' viewBox='0 0 132 14'%3E%3Cg fill='%23e9b95a'%3E%3Ccircle cx='9' cy='3.7' r='2.1' fill-opacity='0.92'/%3E%3Ccircle cx='12.2' cy='6' r='2.1' fill-opacity='0.92'/%3E%3Ccircle cx='11' cy='9.7' r='2.1' fill-opacity='0.92'/%3E%3Ccircle cx='7' cy='9.7' r='2.1' fill-opacity='0.92'/%3E%3Ccircle cx='5.8' cy='6' r='2.1' fill-opacity='0.92'/%3E%3Ccircle cx='9' cy='7' r='1.35' fill='%232c1d13'/%3E%3Cpath d='M21 5.1 23.2 7 21 8.9 18.8 7Z' fill-opacity='0.82'/%3E%3Ccircle cx='118' cy='7' r='1.1' fill-opacity='0.6'/%3E%3C/g%3E%3Cpath d='M25.5 7H114' stroke='%23e9b95a' stroke-width='1.1' stroke-linecap='round' stroke-opacity='0.75'/%3E%3Cpath d='M121 7H130' stroke='%23e9b95a' stroke-width='0.85' stroke-linecap='round' stroke-opacity='0.38'/%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23e9b95a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Lacquer & paper buttons (scoped to learn, lab, sheet screens) ---------- */
+.reader button,
+.reader .btn,
+.sheet > .btn,
+.labs button,
+.labs .btn,
+body[data-zone=learn] .wrap > p > .btn{
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, var(--line));
+  background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 92%, var(--soft)));
+  box-shadow:
+    0 3px 10px -5px color-mix(in srgb, var(--h, var(--fill)) 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
+  transition: transform .14s ease-out, box-shadow .18s ease, border-color .18s ease;
+}
+
+:root[data-theme=dark] .reader button,
+:root[data-theme=dark] .reader .btn,
+:root[data-theme=dark] .sheet > .btn,
+:root[data-theme=dark] .labs button,
+:root[data-theme=dark] .labs .btn,
+:root[data-theme=dark] body[data-zone=learn] .wrap > p > .btn{
+  border-color: color-mix(in srgb, var(--hue, var(--fill)) 32%, var(--line));
+  box-shadow:
+    0 4px 12px -6px rgba(0, 0, 0, .55),
+    inset 0 1px 0 color-mix(in srgb, #e9b95a 16%, transparent);
+}
+
+.reader button.primary,
+.reader .btn.primary,
+.sheet > .btn.primary,
+.labs button.primary,
+.labs .btn.primary,
+body[data-zone=learn] .wrap > p > .btn.primary{
+  color: #fff;
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 65%, #160905);
+  background: linear-gradient(
+    165deg,
+    var(--h, var(--fill)) 0%,
+    color-mix(in srgb, var(--h, var(--fill)) 68%, #160905) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 70%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent),
+    0 7px 18px -7px color-mix(in srgb, var(--h, var(--fill)) 58%, transparent);
+}
+
+.reader button:focus-visible,
+.reader .btn:focus-visible,
+.sheet > .btn:focus-visible,
+.labs button:focus-visible,
+.labs .btn:focus-visible,
+.stop:focus-visible,
+.pager a:focus-visible,
+.crumbs a:focus-visible,
+.labnav a:focus-visible,
+.labnav button:focus-visible,
+.toc a:focus-visible,
+.toc summary:focus-visible{
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Chapter list: .path & .stop ---------- */
+body[data-zone=learn] .wrap > h1{
+  font-size: clamp(40px, 10.8vw, 48px);
+  line-height: 1.18;
+  color: color-mix(in srgb, var(--fill) 42%, var(--ink));
+  margin-bottom: 6px;
+}
+:root[data-theme=dark] body[data-zone=learn] .wrap > h1{
+  color: var(--ink);
+}
+
+.path{
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.stop{
+  position: relative;
+  align-items: stretch;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in srgb, var(--card) 96%, var(--soft)) 100%);
+  border: 1px solid color-mix(in srgb, var(--h) 25%, var(--line));
+  border-left: 6px solid var(--h);
+  box-shadow:
+    inset 1px 0 0 color-mix(in srgb, #e9b95a 72%, transparent),
+    0 10px 24px -14px color-mix(in srgb, var(--h) 34%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--h) 14%, transparent);
+  transition: transform .15s ease-out, box-shadow .18s ease, border-color .18s ease;
+}
+
+:root[data-theme=dark] .stop{
+  border-color: color-mix(in srgb, var(--hue) 26%, var(--line));
+  border-left-color: var(--h);
+  box-shadow:
+    inset 1px 0 0 color-mix(in srgb, #e9b95a 68%, transparent),
+    0 12px 26px -12px color-mix(in srgb, var(--h) 48%, #000),
+    0 2px 6px -2px rgba(0, 0, 0, .45);
+}
+
+.stop:active{
+  transform: scale(.99);
+}
+
+.stop img{
+  width: 116px;
+  min-height: 118px;
+  height: auto;
+  object-fit: cover;
+  object-position: center 15%;
+  border-right: 1px solid color-mix(in srgb, #e9b95a 42%, var(--line));
+}
+
+.stop span{
+  align-self: center;
+  padding: 12px 14px 12px 2px;
+}
+
+.stop b{
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -.005em;
+  margin-bottom: 3px;
+}
+
+.stop small{
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.stop .stat{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--h) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h) 22%, transparent);
+}
+
+:root[data-theme=dark] .stop .stat{
+  background: color-mix(in srgb, var(--h) 24%, var(--card));
+  border-color: color-mix(in srgb, var(--hue) 28%, transparent);
+}
+
+.stop.done .stat{
+  color: var(--ink);
+  background: color-mix(in srgb, #e9b95a 22%, var(--card));
+  border-color: color-mix(in srgb, #e9b95a 68%, var(--gold));
+}
+
+.stop.done .stat::before{
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 30%, #fff7df 20%, #e9b95a 85%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #8a5410 45%, transparent);
+}
+
+/* ---------- Reader header: .reader, .crumbs, .banner, h1, .deck ---------- */
+.reader{
+  padding-top: 16px;
+}
+
+.crumbs{
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+  box-shadow: 0 3px 10px -6px color-mix(in srgb, var(--h, var(--fill)) 25%, transparent);
+}
+
+.crumbs a{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
+  font-weight: 600;
+  color: var(--hue);
+  text-decoration: none;
+}
+
+.reader .banner{
+  border-radius: 20px;
+  object-position: center 16%;
+  padding: 2px;
+  border: 3px solid var(--h, var(--fill));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #e9b95a 78%, var(--card)),
+    color-mix(in srgb, var(--h, var(--fill)) 75%, #160905)
+  );
+  box-shadow:
+    0 14px 30px -14px color-mix(in srgb, var(--h, var(--fill)) 46%, transparent),
+    0 4px 10px -4px color-mix(in srgb, var(--h, var(--fill)) 20%, transparent);
+  margin: 0 0 22px;
+}
+
+:root[data-theme=dark] .reader .banner{
+  box-shadow:
+    0 16px 34px -14px color-mix(in srgb, var(--h, var(--fill)) 55%, #000),
+    0 4px 12px -4px rgba(0, 0, 0, .55);
+}
+
+.reader > h1,
+.reader .prose > h1{
+  font-size: clamp(38px, 10.4vw, 48px);
+  line-height: 1.18;
+  color: color-mix(in srgb, var(--hue) 40%, var(--ink));
+  margin-bottom: 10px;
+}
+
+:root[data-theme=dark] .reader > h1,
+:root[data-theme=dark] .reader .prose > h1{
+  color: var(--ink);
+}
+
+.deck{
+  font-size: 16.5px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--hue);
+  padding: 4px 0 4px 14px;
+  margin: 0 0 22px;
+  border-left: 3px solid color-mix(in srgb, #e9b95a 72%, var(--h, var(--fill)));
+}
+
+/* ---------- Main section h2 titles & gold plum-blossom divider ---------- */
+.lesson-card > h2,
+.example > h2,
+.traps > h2,
+.finish > h2,
+.sheet > h2,
+.labs .card > h2,
+.reader .prose > h2{
+  font-size: clamp(29px, 7.6vw, 33px);
+  line-height: 1.24;
+  color: var(--hue);
+  margin-bottom: 14px;
+}
+
+.sheet > h2{
+  font-size: clamp(33px, 8.6vw, 38px);
+  margin: 26px 0 14px;
+}
+
+.lesson-card > h2::after,
+.example > h2::after,
+.traps > h2::after,
+.finish > h2::after,
+.sheet > h2::after,
+.labs .card > h2::after,
+.reader .prose > h2::after{
+  content: "";
+  display: block;
+  width: 118px;
+  height: 13px;
+  margin-top: 6px;
+  background: var(--plum-divider) left center / 118px 13px no-repeat;
+}
+
+/* ---------- Warm paper cards: .lesson-card, .example, .traps, .finish, .labs .card ---------- */
+.lesson-card,
+.example,
+.traps,
+.finish,
+.labs .card{
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in srgb, var(--card) 96%, var(--soft)) 100%);
+  border-radius: 16px;
+  padding: 20px 18px;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 24%, var(--line));
+  box-shadow:
+    0 10px 26px -14px color-mix(in srgb, var(--h, var(--fill)) 30%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--h, var(--fill)) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
+}
+
+:root[data-theme=dark] .lesson-card,
+:root[data-theme=dark] .example,
+:root[data-theme=dark] .traps,
+:root[data-theme=dark] .finish,
+:root[data-theme=dark] .labs .card{
+  border-color: color-mix(in srgb, var(--hue, var(--fill)) 26%, var(--line));
+  box-shadow:
+    0 12px 28px -12px color-mix(in srgb, var(--h, var(--fill)) 42%, #000),
+    0 2px 8px -2px rgba(0, 0, 0, .48),
+    inset 0 1px 0 color-mix(in srgb, #e9b95a 14%, transparent);
+}
+
+.lesson-card{
+  margin-bottom: 18px;
+}
+
+.lesson-card > p:last-child,
+.labs .card > p:last-child{
+  margin-bottom: 0;
+}
+
+.lesson-card h3{
+  font: 700 23px/1.3 Charm, "Be Vietnam Pro", serif;
+  color: var(--hue);
+  margin: 0 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--h, var(--fill)) 18%, var(--line));
+}
+
+/* ---------- Prose rhythm, callouts & archive helpers ---------- */
+.prose p,
+.prose li{
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.prose strong,
+.prose b{
+  color: color-mix(in srgb, var(--hue) 22%, var(--ink));
+}
+
+.prose aside,
+.prose .callout,
+.labs .callout{
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 18px 0;
+  font-size: 15.5px;
+  line-height: 1.62;
+  background: color-mix(in srgb, var(--soft) 68%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 20%, var(--line));
+  border-left: 4px solid color-mix(in srgb, var(--h, var(--fill)) 68%, #e9b95a);
+}
+
+.prose aside b,
+.prose .callout b{
+  color: var(--hue);
+  margin-bottom: 5px;
+}
+
+.prose .check{
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #e9b95a 55%, var(--line));
+  background: color-mix(in srgb, var(--gold-soft) 68%, var(--card));
+}
+
+.prose .check summary{
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.prose .peek{
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 20%, var(--line));
+}
+
+.prose svg:not(.plot){
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 20%, var(--line));
+  border-radius: 12px;
+}
+
+/* ---------- Chalkboards: .formula, pre, .plot (wood frame, real chalk feel) ---------- */
+.formula,
+.reader pre,
+.sheet pre,
+.labs pre,
+.plot{
+  background-color: var(--board);
+  background-image:
+    var(--chalk-dust),
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in srgb, var(--board) 90%, #585f52 10%) 0%,
+      var(--board) 68%,
+      color-mix(in srgb, var(--board) 78%, #0a0807 22%) 100%
+    );
+  color: var(--chalk);
+  border-style: solid;
+  border-width: 7px;
+  border-top-color: color-mix(in srgb, var(--wood) 84%, #c99968);
+  border-left-color: color-mix(in srgb, var(--wood) 92%, #b07f52);
+  border-right-color: color-mix(in srgb, var(--wood) 80%, #1c0f08);
+  border-bottom-color: color-mix(in srgb, var(--wood) 70%, #120904);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, .52),
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 32%, transparent),
+    0 9px 20px -10px color-mix(in srgb, var(--wood) 68%, #000);
+}
+
+.formula{
+  padding: 15px 14px;
+  margin: 16px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: .01em;
+  text-shadow: 0 0 1px rgba(243, 240, 230, .28);
+}
+
+.reader pre,
+.sheet pre,
+.labs pre{
+  padding: 14px 15px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.72;
+  text-shadow: 0 0 1px rgba(243, 240, 230, .22);
+}
+
+.plot{
+  margin: 16px 0;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.plot polyline{
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plot text{
+  fill: var(--chalk);
+  font-weight: 500;
+}
+
+/* ---------- Diagrams: .chain, .packet, .timeline (and archive .flow) ---------- */
+.chain,
+.prose .flow{
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.chain span,
+.prose .flow span{
+  background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--soft) 82%, var(--card)));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, var(--line));
+  border-radius: 12px;
+  padding: 10px 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ink);
+  box-shadow: 0 4px 12px -7px color-mix(in srgb, var(--h, var(--fill)) 32%, transparent);
+}
+
+.chain b,
+.prose .flow b{
+  color: var(--hue);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 2px;
+}
+
+.packet{
+  gap: 4px;
+  padding: 5px;
+  margin: 16px 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--soft) 74%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+}
+
+.packet span{
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 26%, var(--line));
+  border-radius: 9px;
+  padding: 9px 6px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.packet .pdu{
+  flex: 1.3 1 82px;
+  color: #fff;
+  border-color: color-mix(in srgb, var(--h) 65%, #160905);
+  background: linear-gradient(
+    165deg,
+    var(--h) 0%,
+    color-mix(in srgb, var(--h) 68%, #160905) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 72%, transparent),
+    0 5px 12px -6px color-mix(in srgb, var(--h) 55%, transparent);
+}
+
+.timeline{
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.timeline span{
+  position: relative;
+  padding: 20px 8px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--soft) 80%, var(--card)));
+  border: 1px solid color-mix(in srgb, var(--h) 26%, var(--line));
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 4px 12px -7px color-mix(in srgb, var(--h) 30%, transparent);
+}
+
+.timeline span::before{
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--h) 38%, var(--line));
+}
+
+.timeline .event{
+  color: #fff;
+  border-color: color-mix(in srgb, var(--h) 65%, #160905);
+  background: linear-gradient(
+    165deg,
+    var(--h) 0%,
+    color-mix(in srgb, var(--h) 68%, #160905) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 72%, transparent),
+    0 6px 14px -6px color-mix(in srgb, var(--h) 55%, transparent);
+}
+
+.timeline .event::before{
+  background: radial-gradient(circle at 35% 30%, #fff8e4 20%, #e9b95a 85%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #e9b95a 35%, transparent);
+}
+
+/* ---------- Tables (reader, sheet, labs) ---------- */
+.lesson-card .tablewrap{
+  margin: 14px -18px;
+  padding: 0 18px;
+}
+
+.labs .card .tablewrap{
+  margin: 14px -18px;
+  padding: 0 18px;
+}
+
+.reader table,
+.sheet table,
+.labs table{
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+  line-height: 1.52;
+}
+
+.reader th,
+.reader td,
+.sheet th,
+.sheet td,
+.labs th,
+.labs td{
+  padding: 9px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--h, var(--fill)) 15%, var(--line));
+}
+
+.reader th,
+.sheet th,
+.labs th{
+  color: var(--hue);
+  font-weight: 700;
+}
+
+.reader tr:first-child:not(:has(td)) th,
+.sheet tr:first-child:not(:has(td)) th,
+.labs tr:first-child:not(:has(td)) th{
+  font-size: 13.5px;
+  letter-spacing: .01em;
+  background: color-mix(in srgb, var(--h, var(--fill)) 11%, var(--card));
+  border-bottom: 2px solid color-mix(in srgb, var(--h, var(--fill)) 38%, #e9b95a);
+}
+
+:root[data-theme=dark] .reader tr:first-child:not(:has(td)) th,
+:root[data-theme=dark] .sheet tr:first-child:not(:has(td)) th,
+:root[data-theme=dark] .labs tr:first-child:not(:has(td)) th{
+  background: color-mix(in srgb, var(--h, var(--fill)) 22%, var(--card));
+  border-bottom-color: color-mix(in srgb, #e9b95a 58%, var(--h, var(--fill)));
+}
+
+.reader tr:first-child:not(:has(td)) th:first-child,
+.sheet tr:first-child:not(:has(td)) th:first-child,
+.labs tr:first-child:not(:has(td)) th:first-child{
+  border-top-left-radius: 10px;
+}
+
+.reader tr:first-child:not(:has(td)) th:last-child,
+.sheet tr:first-child:not(:has(td)) th:last-child,
+.labs tr:first-child:not(:has(td)) th:last-child{
+  border-top-right-radius: 10px;
+}
+
+.reader tr:has(td) th,
+.sheet tr:has(td) th,
+.labs tr:has(td) th{
+  background: color-mix(in srgb, var(--h, var(--fill)) 6%, transparent);
+}
+
+.reader tr:nth-child(even) td,
+.sheet tr:nth-child(even) td,
+.labs tr:nth-child(even) td{
+  background: color-mix(in srgb, var(--soft) 34%, transparent);
+}
+
+.reader tr:last-child td,
+.reader tr:last-child th,
+.sheet tr:last-child td,
+.sheet tr:last-child th,
+.labs tr:last-child td,
+.labs tr:last-child th{
+  border-bottom: 0;
+}
+
+/* ---------- Worked example: .example, .ask, #steps ol/.step, .answer-box ---------- */
+.example{
+  border-top: 3px solid color-mix(in srgb, var(--h) 72%, #e9b95a);
+}
+
+.ask{
+  font-size: 16.5px;
+  line-height: 1.62;
+  font-weight: 600;
+  padding: 13px 15px;
+  margin: 12px 0 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--soft) 62%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h) 18%, var(--line));
+  border-left: 3px solid var(--h);
+}
+
+#steps ol{
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+  margin: 0 0 14px;
+}
+
+.step{
+  counter-increment: step;
+  position: relative;
+  padding: 11px 13px 11px 46px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.62;
+  background: color-mix(in srgb, var(--soft) 42%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h) 16%, var(--line));
+  animation: stepReveal .22s ease-out both;
+}
+
+.step::before{
+  content: counter(step);
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(155deg, var(--h), color-mix(in srgb, var(--h) 68%, #160905));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 72%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--h) 50%, transparent);
+}
+
+.answer-box{
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #e9b95a 18%, var(--card)),
+    color-mix(in srgb, var(--soft) 72%, var(--card))
+  );
+  border: 1px solid color-mix(in srgb, #e9b95a 68%, var(--h));
+  border-left: 4px solid #c9922c;
+  animation: stepReveal .24s ease-out both;
+}
+
+:root[data-theme=dark] .answer-box{
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #e9b95a 14%, var(--card)),
+    color-mix(in srgb, var(--soft) 78%, var(--card))
+  );
+  border-left-color: #e9b95a;
+}
+
+.answer-box b{
+  color: var(--hue);
+  font-size: 13.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+@keyframes stepReveal{
+  from{
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Common traps: .traps ---------- */
+.traps{
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold-soft) 34%, var(--card)),
+    var(--card)
+  );
+  border-color: color-mix(in srgb, #e9b95a 48%, var(--line));
+  border-left: 5px solid color-mix(in srgb, var(--h) 72%, #c98622);
+}
+
+:root[data-theme=dark] .traps{
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold-soft) 42%, var(--card)),
+    var(--card)
+  );
+}
+
+.traps ul{
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.traps li{
+  position: relative;
+  padding: 9px 0 9px 24px;
+  margin-bottom: 0;
+  font-size: 16px;
+  line-height: 1.62;
+  border-bottom: 1px dashed color-mix(in srgb, var(--h) 18%, var(--line));
+}
+
+.traps li:last-child{
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.traps li::before{
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: color-mix(in srgb, var(--h) 76%, #e9b95a);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #e9b95a 65%, transparent);
+}
+
+/* ---------- Lesson finish & pager ---------- */
+.finish{
+  margin-top: 24px;
+}
+
+.finish h2{
+  margin-top: 0;
+}
+
+.finish .flex{
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.finish #mark[aria-pressed="true"]{
+  color: var(--ink);
+  border-color: color-mix(in srgb, #e9b95a 72%, var(--gold));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #e9b95a 22%, var(--card)),
+    color-mix(in srgb, #e9b95a 12%, var(--soft))
+  );
+}
+
+.pager{
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pager a{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--h, var(--fill)) 30%, transparent);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.38;
+  overflow-wrap: break-word;
+  transition: transform .14s ease-out, border-color .16s ease, box-shadow .16s ease;
+}
+
+.pager a:active{
+  transform: scale(.985);
+}
+
+.pager small{
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hue);
+  margin-bottom: 3px;
+}
+
+.pager a:first-child small::before{
+  content: "← ";
+}
+
+.pager a:last-child:not(:first-child) small::after{
+  content: " →";
+}
+
+/* ---------- Formula sheet: .sheet ---------- */
+.sheet{
+  margin-bottom: 34px;
+}
+
+.sheet > .btn{
+  margin-top: 4px;
+}
+
+.sheet > .btn::after{
+  content: " →";
+  color: var(--hue);
+}
+
+/* ---------- Lab & sheet navigation chips: .labnav ---------- */
+.labnav{
+  gap: 9px;
+  padding: 6px 18px 10px;
+  margin: 0 -18px 18px;
+}
+
+.labnav a,
+.labnav button{
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 26%, var(--line));
+  box-shadow:
+    0 4px 10px -6px color-mix(in srgb, var(--h, var(--fill)) 26%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent);
+  white-space: nowrap;
+}
+
+:root[data-theme=dark] .labnav a,
+:root[data-theme=dark] .labnav button{
+  border-color: color-mix(in srgb, var(--hue, var(--fill)) 30%, var(--line));
+  box-shadow:
+    0 4px 12px -6px rgba(0, 0, 0, .5),
+    inset 0 1px 0 color-mix(in srgb, #e9b95a 14%, transparent);
+}
+
+.labnav a[aria-current]{
+  color: #fff;
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 65%, #160905);
+  background: linear-gradient(
+    165deg,
+    var(--h, var(--fill)) 0%,
+    color-mix(in srgb, var(--h, var(--fill)) 68%, #160905) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 72%, transparent),
+    0 6px 14px -6px color-mix(in srgb, var(--h, var(--fill)) 55%, transparent);
+}
+
+/* ---------- Interactive labs: .field, inputs, range slider, .frame, .block, .result, .log ---------- */
+.labs .field{
+  min-width: 0;
+}
+
+.labs .field label,
+.labs .card label{
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--hue) 35%, var(--ink));
+  margin: 10px 0 6px;
+}
+
+.labs input:not([type=range],[type=checkbox]),
+.labs select,
+.labs textarea{
+  min-height: 48px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--soft) 30%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--h, var(--fill)) 26%, var(--line));
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--h, var(--fill)) 10%, transparent);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+:root[data-theme=dark] .labs input:not([type=range],[type=checkbox]),
+:root[data-theme=dark] .labs select,
+:root[data-theme=dark] .labs textarea{
+  background-color: color-mix(in srgb, var(--board) 45%, var(--card));
+  border-color: color-mix(in srgb, var(--hue, var(--fill)) 30%, var(--line));
+}
+
+.labs select{
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px 16px;
+}
+
+.labs textarea{
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.labs input:not([type=range],[type=checkbox]):focus,
+.labs select:focus,
+.labs textarea:focus{
+  border-color: var(--h, var(--fill));
+  box-shadow: 0 0 0 3px color-mix(in srgb, #e9b95a 36%, transparent);
+}
+
+.labs input:not([type=range],[type=checkbox]):focus-visible,
+.labs select:focus-visible,
+.labs textarea:focus-visible,
+.labs input[type=range]:focus-visible{
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Custom lacquer-and-gold range slider */
+.labs input[type=range]{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  margin: 4px 0 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.labs input[type=range]::-webkit-slider-runnable-track{
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--h, var(--fill)) 24%, var(--line)),
+    color-mix(in srgb, var(--h, var(--fill)) 48%, #e9b95a)
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, var(--line));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+.labs input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #fff6dc 0%,
+    #e9b95a 38%,
+    var(--h, var(--fill)) 100%
+  );
+  border: 2px solid var(--card);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 78%, transparent),
+    0 3px 9px color-mix(in srgb, var(--h, var(--fill)) 55%, rgba(0, 0, 0, .35));
+  transition: transform .14s ease-out;
+}
+
+.labs input[type=range]:active::-webkit-slider-thumb{
+  transform: scale(1.08);
+}
+
+.labs input[type=range]::-moz-range-track{
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--h, var(--fill)) 24%, var(--line)),
+    color-mix(in srgb, var(--h, var(--fill)) 48%, #e9b95a)
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, var(--line));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+.labs input[type=range]::-moz-range-thumb{
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #fff6dc 0%,
+    #e9b95a 38%,
+    var(--h, var(--fill)) 100%
+  );
+  border: 2px solid var(--card);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #e9b95a 78%, transparent),
+    0 3px 9px color-mix(in srgb, var(--h, var(--fill)) 55%, rgba(0, 0, 0, .35));
+}
+
+.frame{
+  gap: 9px;
+  margin: 16px 0;
+}
+
+.block{
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--soft) 68%, var(--card)),
+    color-mix(in srgb, var(--soft) 92%, var(--card))
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+  border-top: 2.5px solid color-mix(in srgb, var(--h, var(--fill)) 58%, #e9b95a);
+  border-radius: 12px;
+  padding: 11px 8px;
+  box-shadow: 0 4px 12px -8px color-mix(in srgb, var(--h, var(--fill)) 28%, transparent);
+}
+
+.block small{
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.block b{
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.result{
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--soft) 78%, var(--card)),
+    color-mix(in srgb, var(--h, var(--fill)) 7%, var(--card))
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 25%, var(--line));
+  border-left: 4px solid var(--h, var(--fill));
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin: 14px 0;
+}
+
+.labs .grid .result{
+  margin: 6px 0;
+}
+
+.result small{
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result .metric{
+  font-size: 27px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hue);
+}
+
+.result .metric.danger{
+  color: var(--red);
+}
+
+.result .metric.ok{
+  color: var(--jade);
+}
+
+.result h2{
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+
+.result h2::after{
+  content: none;
+}
+
+.log{
+  background: color-mix(in srgb, var(--soft) 36%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 20%, var(--line));
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.log > div{
+  padding: 7px 2px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--h, var(--fill)) 18%, var(--line));
+}
+
+.log > div:last-child{
+  border-bottom: 0 !important;
+}
+
+.log .empty{
+  display: block;
+  padding: 6px 2px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.labs > p:last-child{
+  margin-top: 20px;
+}
+
+.labs > p:last-child a{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 24%, var(--line));
+}
+
+/* ---------- Archive table of contents: .toc ---------- */
+.toc{
+  border-radius: 16px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in srgb, var(--card) 96%, var(--soft)) 100%);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 24%, var(--line));
+  box-shadow:
+    0 10px 26px -14px color-mix(in srgb, var(--h, var(--fill)) 30%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--h, var(--fill)) 12%, transparent);
+}
+
+:root[data-theme=dark] .toc{
+  border-color: color-mix(in srgb, var(--hue, var(--fill)) 26%, var(--line));
+  box-shadow:
+    0 12px 28px -12px color-mix(in srgb, var(--h, var(--fill)) 42%, #000),
+    inset 0 1px 0 color-mix(in srgb, #e9b95a 12%, transparent);
+}
+
+.toc summary{
+  min-height: 76px;
+  padding: 10px 2px;
+}
+
+.toc summary::after{
+  border-color: var(--hue);
+}
+
+.toc img{
+  border-radius: 12px;
+  object-position: center 15%;
+  border: 1px solid color-mix(in srgb, #e9b95a 45%, var(--line));
+}
+
+.toc a{
+  min-height: 54px;
+  padding: 10px 4px;
+  font-size: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--h, var(--fill)) 14%, var(--line));
+  transition: background-color .15s ease;
+}
+
+.toc a:last-child{
+  border-bottom: 0;
+  margin-bottom: 4px;
+}
+
+.toc a i{
+  width: 34px;
+  height: 34px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--soft) 68%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--h, var(--fill)) 44%, #e9b95a);
+}
+
+.toc a.done i{
+  border-color: #c58c28;
+  background: radial-gradient(circle at 32% 28%, #fff8e4 18%, #e9b95a 68%, #b87e22 100%);
+  color: #2b1a0c;
+  box-shadow: 0 2px 6px color-mix(in srgb, #e9b95a 45%, transparent);
+}
+
+/* ---------- Responsive polish & hover refinement on fine pointers ---------- */
+@media (hover: hover){
+  .stop:hover,
+  .pager a:hover{
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--h, var(--fill)) 50%, #e9b95a);
+    box-shadow:
+      inset 1px 0 0 color-mix(in srgb, #e9b95a 78%, transparent),
+      0 14px 28px -14px color-mix(in srgb, var(--h, var(--fill)) 44%, transparent);
+  }
+  .pager a:hover{
+    box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--h, var(--fill)) 40%, transparent);
+  }
+  .toc a:hover{
+    background: color-mix(in srgb, var(--soft) 45%, transparent);
+    border-radius: 10px;
+  }
+  .labnav a:not([aria-current]):hover,
+  .labnav button:hover{
+    border-color: color-mix(in srgb, var(--h, var(--fill)) 55%, #e9b95a);
+  }
+}
+
+@media (min-width: 620px){
+  .lesson-card,
+  .example,
+  .traps,
+  .finish,
+  .labs .card{
+    padding: 24px 24px;
+  }
+  .lesson-card .tablewrap,
+  .labs .card .tablewrap{
+    margin: 16px -24px;
+    padding: 0 24px;
+  }
+  .labnav{
+    margin: 0 0 20px;
+    padding: 6px 2px 10px;
+  }
+  .reader th,
+  .reader td,
+  .sheet th,
+  .sheet td,
+  .labs th,
+  .labs td{
+    padding: 10px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .step,
+  .answer-box{
+    animation: none !important;
+  }
+  .stop,
+  .pager a,
+  .reader button,
+  .reader .btn,
+  .sheet > .btn,
+  .labs button,
+  .labs .btn,
+  .labs input,
+  .labs select,
+  .labs textarea,
+  .toc a{
+    transition: none !important;
+  }
+}
+/* Silk & Lacquer visual polish for question, practice, exam, drill, review, result & quiz.html screens.
+   Loads after css/style.css. Scoped strictly to question/quiz screens and dialog. */
+
+/* ==========================================================================
+   1. Tokens & Silk Fan-Scale Background (quiz & review zones + body.quiz)
+   ========================================================================== */
+body.site[data-zone=quiz],
+body.site[data-zone=on],
+body.quiz {
+  --gold-leaf: #e9b95a;
+  --gold-rim: rgba(233, 185, 90, 0.72);
+  --gold-rim-soft: rgba(233, 185, 90, 0.42);
+  --ok-bg1: #edf9f1;
+  --ok-bg2: #daf1e3;
+  --ok-bd: #1b7249;
+  --ok-ink: #10452c;
+  --ok-pill-bg: #1b7249;
+  --ok-pill-ink: #ffffff;
+  --err-bg1: #fef2f0;
+  --err-bg2: #fae0dc;
+  --err-bd: #b92820;
+  --err-ink: #7a1410;
+  --err-pill-bg: #fff5f3;
+  --err-pill-ink: #8f1712;
+  --on-bg1: #eef8f4;
+  --on-bg2: #ddf1ea;
+  --on-bd: #1a6d5b;
+  --on-ink: #0f4438;
+  --on-pill-bg: #196654;
+  --on-pill-ink: #ffffff;
+  --divider-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='%23c78d24' stroke='%23c78d24' stroke-linecap='round'%3E%3Cpath d='M1 7h40M79 7h40' stroke-width='1' stroke-opacity='.65'/%3E%3Cpath d='M47 7l2.5-2.2L52 7l-2.5 2.2zM68 7l2.5-2.2L73 7l-2.5 2.2z' stroke='none' opacity='.8'/%3E%3Ccircle cx='60' cy='3.6' r='2' stroke='none'/%3E%3Ccircle cx='63.2' cy='6' r='2' stroke='none'/%3E%3Ccircle cx='62' cy='9.7' r='2' stroke='none'/%3E%3Ccircle cx='58' cy='9.7' r='2' stroke='none'/%3E%3Ccircle cx='56.8' cy='6' r='2' stroke='none'/%3E%3Ccircle cx='60' cy='7' r='1.1' fill='%23fff8e6' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6' fill='none' stroke='%238a5410' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%237a3a1e' stroke-opacity='0.06' stroke-width='1.05'%3E%3Cpath d='M3.88 0.25A30 30 0 0 1 56.12 0.25M12.84 2.89A21 21 0 0 1 47.16 2.89M20.31 7.92A12 12 0 0 1 39.69 7.92M0 0A30 30 0 0 1 26.12 15.25M0 9A21 21 0 0 1 17.16 17.89M0 18A12 12 0 0 1 9.69 22.92M33.88 15.25A30 30 0 0 1 60 0M42.84 17.89A21 21 0 0 1 60 9M50.31 22.92A12 12 0 0 1 60 18M3.88 30.25A30 30 0 0 1 56.12 30.25M12.84 32.89A21 21 0 0 1 47.16 32.89M0 30A30 30 0 0 1 26.12 45.25M33.88 45.25A30 30 0 0 1 60 30'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 60px 30px repeat fixed,
+    linear-gradient(170deg, var(--z1), var(--z2)) fixed;
+}
+
+:root[data-theme=dark] body.site[data-zone=quiz],
+:root[data-theme=dark] body.site[data-zone=on],
+:root[data-theme=dark] body.quiz {
+  --ok-bg1: #153827;
+  --ok-bg2: #0f2b1d;
+  --ok-bd: #52c78c;
+  --ok-ink: #d8f8e6;
+  --ok-pill-bg: #1d6943;
+  --ok-pill-ink: #ebfff3;
+  --err-bg1: #431817;
+  --err-bg2: #321010;
+  --err-bd: #f0786e;
+  --err-ink: #ffe0dc;
+  --err-pill-bg: #5c1f1c;
+  --err-pill-ink: #ffd8d3;
+  --on-bg1: #173a32;
+  --on-bg2: #112d27;
+  --on-bd: #63c7ae;
+  --on-ink: #dcf7ef;
+  --on-pill-bg: #1c6050;
+  --on-pill-ink: #e8fcf6;
+  --divider-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cg fill='%23e9b95a' stroke='%23e9b95a' stroke-linecap='round'%3E%3Cpath d='M1 7h40M79 7h40' stroke-width='1' stroke-opacity='.65'/%3E%3Cpath d='M47 7l2.5-2.2L52 7l-2.5 2.2zM68 7l2.5-2.2L73 7l-2.5 2.2z' stroke='none' opacity='.85'/%3E%3Ccircle cx='60' cy='3.6' r='2' stroke='none'/%3E%3Ccircle cx='63.2' cy='6' r='2' stroke='none'/%3E%3Ccircle cx='62' cy='9.7' r='2' stroke='none'/%3E%3Ccircle cx='58' cy='9.7' r='2' stroke='none'/%3E%3Ccircle cx='56.8' cy='6' r='2' stroke='none'/%3E%3Ccircle cx='60' cy='7' r='1.1' fill='%232d1814' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5L12.5 6' fill='none' stroke='%23e9b95a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23e9b95a' stroke-opacity='0.06' stroke-width='1.05'%3E%3Cpath d='M3.88 0.25A30 30 0 0 1 56.12 0.25M12.84 2.89A21 21 0 0 1 47.16 2.89M20.31 7.92A12 12 0 0 1 39.69 7.92M0 0A30 30 0 0 1 26.12 15.25M0 9A21 21 0 0 1 17.16 17.89M0 18A12 12 0 0 1 9.69 22.92M33.88 15.25A30 30 0 0 1 60 0M42.84 17.89A21 21 0 0 1 60 9M50.31 22.92A12 12 0 0 1 60 18M3.88 30.25A30 30 0 0 1 56.12 30.25M12.84 32.89A21 21 0 0 1 47.16 32.89M0 30A30 30 0 0 1 26.12 45.25M33.88 45.25A30 30 0 0 1 60 30'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 60px 30px repeat fixed,
+    linear-gradient(170deg, var(--z1), var(--z2)) fixed;
+}
+
+/* Accessible focus rings across question screens and dialogs */
+body.site[data-zone=quiz] :focus-visible,
+body.site[data-zone=on] :focus-visible,
+body.quiz :focus-visible,
+dialog :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--h, var(--fill)) 28%, transparent);
+}
+
+:root[data-theme=dark] body.site[data-zone=quiz] :focus-visible,
+:root[data-theme=dark] body.site[data-zone=on] :focus-visible,
+:root[data-theme=dark] body.quiz :focus-visible,
+:root[data-theme=dark] dialog :focus-visible {
+  outline-color: #e9b95a;
+}
+
+/* ==========================================================================
+   2. Titles, Plum-Blossom Gold Divider & Lacquered Picture Banners
+   ========================================================================== */
+body.site[data-zone=quiz] .wrap > h1:not(.question),
+body.site[data-zone=on] .wrap > h1:not(.question) {
+  font-size: clamp(38px, 10vw, 48px);
+  line-height: 1.18;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+body.site[data-zone=quiz] .wrap > h2,
+body.site[data-zone=on] .wrap > h2,
+body.quiz .panel > h2:not(.lab) {
+  font-size: clamp(30px, 7.6vw, 35px);
+  line-height: 1.24;
+  color: var(--ink);
+  margin: 32px 0 14px;
+}
+
+body.quiz .panel > h2:not(.lab) {
+  margin-top: 0;
+  font-size: clamp(28px, 7vw, 32px);
+}
+
+body.site[data-zone=quiz] .wrap > h2::after,
+body.site[data-zone=on] .wrap > h2::after,
+body.quiz .panel > h2:not(.lab)::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 14px;
+  margin-top: 6px;
+  background: var(--divider-svg) no-repeat left center / 120px 14px;
+}
+
+/* Framed illustration banners (result, exam, drill, quiz.html hero) */
+body.site[data-zone=quiz] .banner,
+body.site[data-zone=on] .banner,
+body.quiz .hero .banner {
+  border: 0;
+  padding: 3px;
+  border-radius: 20px;
+  object-position: center 20%;
+  background: linear-gradient(
+    135deg,
+    #e9b95a 0%,
+    var(--h, var(--fill)) 48%,
+    color-mix(in srgb, var(--h, var(--fill)) 70%, #1a0806 30%) 76%,
+    #e9b95a 100%
+  );
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--h, var(--fill)) 36%, transparent);
+}
+
+/* ==========================================================================
+   3. Warm Paper Cards & Lacquered Buttons (shared across play & quiz.html)
+   ========================================================================== */
+body.site[data-zone=quiz] .card,
+body.site[data-zone=on] .card,
+body.quiz .panel {
+  border-radius: 16px;
+  padding: 20px 18px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 96%, #ffffff 4%),
+    color-mix(in srgb, var(--card) 94%, var(--z1) 6%)
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 26%, var(--line));
+  box-shadow:
+    0 10px 26px -12px color-mix(in srgb, var(--h, var(--fill)) 28%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--h, var(--fill)) 12%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme=dark] body.site[data-zone=quiz] .card,
+:root[data-theme=dark] body.site[data-zone=on] .card,
+:root[data-theme=dark] body.quiz .panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 95%, #ffffff 5%),
+    var(--card)
+  );
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 38%, var(--line));
+  box-shadow:
+    0 12px 28px -12px color-mix(in srgb, var(--h, var(--fill)) 34%, #000000 50%),
+    inset 0 1px 0 rgba(233, 185, 90, 0.14);
+}
+
+body.site[data-zone=on] .card h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--hue);
+  margin-bottom: 10px;
+}
+
+/* Buttons (12px radius) & Lacquer Primary Buttons */
+body.site[data-zone=quiz] button:not(.iconbtn):not(.num):not(.topic):not(.ans),
+body.site[data-zone=quiz] .btn,
+body.site[data-zone=on] button:not(.iconbtn):not(.num):not(.topic):not(.ans),
+body.site[data-zone=on] .btn,
+body.quiz main button:not(.num):not(.topic):not(.ans):not(.quiet),
+dialog button {
+  border-radius: 12px;
+  min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 30%, var(--line));
+  box-shadow: 0 3px 8px -4px color-mix(in srgb, var(--h, var(--fill)) 20%, transparent);
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out, background-color 0.16s ease-out;
+}
+
+body.quiz .top .small {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgba(233, 185, 90, 0.62);
+}
+
+body.site[data-zone=quiz] .primary,
+body.site[data-zone=on] .primary,
+body.quiz .primary,
+dialog .primary {
+  color: #fffaf0;
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 68%, #160605 32%);
+  background: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--h, var(--fill)) 90%, #160605 10%) 0%,
+    color-mix(in srgb, var(--h, var(--fill)) 68%, #160605 32%) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--gold-rim, rgba(233, 185, 90, 0.72)),
+    0 6px 16px -6px color-mix(in srgb, var(--h, var(--fill)) 48%, transparent);
+}
+
+body.site[data-zone=quiz] .primary:not(:disabled):hover,
+body.site[data-zone=on] .primary:not(:disabled):hover,
+body.quiz .primary:not(:disabled):hover,
+dialog .primary:not(:disabled):hover {
+  border-color: #e9b95a;
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 185, 90, 0.88),
+    0 8px 18px -6px color-mix(in srgb, var(--h, var(--fill)) 56%, transparent);
+}
+
+/* ==========================================================================
+   4. Progress Bars (.bar)
+   ========================================================================== */
+body.site[data-zone=quiz] .bar,
+body.site[data-zone=on] .bar,
+body.quiz .bar {
+  height: 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--h, var(--fill)) 16%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 20%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--h, var(--fill)) 18%, transparent);
+}
+
+body.site[data-zone=quiz] .bar i,
+body.site[data-zone=on] .bar i,
+body.quiz .bar i {
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--h, var(--fill)) 78%, #140605 22%) 0%,
+    var(--h, var(--fill)) 72%,
+    color-mix(in srgb, var(--h, var(--fill)) 72%, #e9b95a 28%) 100%
+  );
+  transition: width 0.3s ease-out;
+}
+
+/* ==========================================================================
+   5. Practice Hub (.advice, .modes2 .mode2, quick-pick chips, .topics .topic)
+   ========================================================================== */
+body.site[data-zone=quiz] .advice {
+  position: relative;
+  border-radius: 16px;
+  padding: 15px 18px;
+  color: #fffaf0;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--h, var(--fill)) 90%, #160605 10%),
+    color-mix(in srgb, var(--h, var(--fill)) 66%, #160605 34%)
+  );
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 62%, #160605 38%);
+  box-shadow:
+    inset 0 0 0 1px var(--gold-rim),
+    0 8px 20px -8px color-mix(in srgb, var(--h, var(--fill)) 46%, transparent);
+}
+
+body.site[data-zone=quiz] .advice b {
+  color: #ffe8b8;
+  font-size: 17px;
+}
+
+body.site[data-zone=quiz] .advice span {
+  color: rgba(255, 248, 236, 0.94);
+  margin-top: 2px;
+}
+
+/* Two main practice mode cards */
+body.site .modes2 {
+  gap: 13px;
+  margin-top: 8px;
+}
+
+body.site .modes2 .mode2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff8ea;
+  background: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--fill) 92%, #1a0605 8%) 0%,
+    color-mix(in srgb, var(--fill) 64%, #1a0605 36%) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--fill) 58%, #1a0605 42%);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--fill) 48%, transparent);
+  transition: transform 0.16s ease-out, box-shadow 0.18s ease-out;
+}
+
+body.site .modes2 .mode2::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 185, 90, 0.68);
+  pointer-events: none;
+}
+
+body.site .modes2 .mode2:active {
+  transform: scale(0.985);
+}
+
+body.site .modes2 .mode2 img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+body.site .modes2 .mode2 span {
+  flex: 1;
+  padding: 12px 14px 15px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 248, 236, 0.94);
+  border-top: 1px solid rgba(233, 185, 90, 0.55);
+}
+
+body.site .modes2 .mode2 b {
+  font: 700 clamp(22px, 5.8vw, 27px)/1.2 Charm, serif;
+  color: #ffe8b8;
+  margin-bottom: 3px;
+}
+
+/* Quick-pick mixed practice chips (10, 15, 20 câu) */
+body.site .modes2 ~ .flex > button {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 20px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, #ffffff 4%), var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 34%, var(--line));
+  color: var(--ink);
+}
+
+/* Chapter topic cards on practice hub */
+body.site .topics {
+  gap: 12px;
+}
+
+body.site .topics .topic {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  padding: 0 14px 0 0;
+  min-height: 88px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--h) 30%, var(--line));
+  border-left: 6px solid var(--h);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 96%, #ffffff 4%),
+    color-mix(in srgb, var(--card) 94%, var(--z1) 6%)
+  );
+  box-shadow:
+    0 8px 20px -10px color-mix(in srgb, var(--h) 30%, transparent),
+    0 2px 5px -2px color-mix(in srgb, var(--h) 14%, transparent);
+  transition: transform 0.14s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+:root[data-theme=dark] body.site .topics .topic {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 95%, #ffffff 5%), var(--card));
+  border-color: color-mix(in srgb, var(--h) 42%, var(--line));
+  border-left-color: var(--h);
+}
+
+body.site .topics .topic img {
+  width: 92px;
+  height: auto;
+  min-height: 88px;
+  align-self: stretch;
+  object-fit: cover;
+  object-position: center 20%;
+  border-right: 1px solid rgba(233, 185, 90, 0.45);
+}
+
+body.site .topics .topic span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 11px 0;
+  min-width: 0;
+}
+
+body.site .topics .topic b {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+body.site .topics .topic small {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+body.site .topics .topic .bar {
+  margin: 8px 0 0;
+  height: 7px;
+}
+
+/* ==========================================================================
+   6. Play Screen (.play, .playbar, .card, .tag, .question, .timer, .playnav)
+   ========================================================================== */
+body.site .play {
+  padding-top: 14px;
+}
+
+body.site .play > .bar {
+  margin: 10px 0 16px;
+  height: 8px;
+}
+
+body.site .playbar {
+  gap: 8px;
+  align-items: center;
+}
+
+body.site .playbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px 0 6px;
+  margin-left: -6px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.site .playbar a::before {
+  content: "‹";
+  font-size: 21px;
+  line-height: 1;
+  margin-right: 4px;
+  margin-top: -2px;
+}
+
+body.site .playbar > b:not(.timer) {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+body.site .playbar > span {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, var(--line));
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--h, var(--fill)) 16%, transparent);
+}
+
+/* Timer pill (playbar & quiz.html top bar) */
+body.site .timer,
+body.quiz .timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body.site .playbar .timer {
+  background: var(--card);
+  color: var(--jade);
+  border: 1.5px solid color-mix(in srgb, var(--jade) 48%, #e9b95a 52%);
+  box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--jade) 26%, transparent);
+}
+
+body.site .playbar .timer.warn {
+  color: #fffaf0;
+  background: linear-gradient(168deg, #bd2a20, #8a1611);
+  border-color: rgba(233, 185, 90, 0.85);
+  box-shadow: 0 4px 12px -4px rgba(179, 38, 30, 0.45);
+}
+
+body.quiz .top .timer {
+  background: rgba(0, 0, 0, 0.24);
+  color: #ffe29e;
+  border: 1px solid rgba(233, 185, 90, 0.6);
+}
+
+body.quiz .top .timer.warn {
+  background: linear-gradient(168deg, #c22e22, #8e1812);
+  color: #ffffff;
+  border-color: #ffd98a;
+}
+
+/* Question card subtle top lacquer accent (one restrained ornament per card) */
+body.site .play > .card:not(.list),
+body.site #drill .card,
+body.quiz.doing .cols > .panel {
+  border-top: 3px solid var(--h, var(--fill));
+}
+
+/* Tag pill chip */
+body.site .play .card .tag,
+body.site .fix .tag,
+body.quiz .panel .tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--h, var(--fill)) 9%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 24%, transparent);
+}
+
+:root[data-theme=dark] body.site .play .card .tag,
+:root[data-theme=dark] body.site .fix .tag,
+:root[data-theme=dark] body.quiz .panel .tag {
+  background: color-mix(in srgb, var(--h, var(--fill)) 20%, var(--card));
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 40%, transparent);
+}
+
+/* Question prompt typography (calm Be Vietnam Pro, never Charm) */
+body.site .play .question,
+body.site #drill .question,
+body.quiz .lab:is(h2) {
+  font: 600 19px/1.55 "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--ink);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+body.site .play .card > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--hue);
+  text-decoration-thickness: 1.5px;
+}
+
+/* Sticky bottom play navigation bar */
+body.site .playnav {
+  gap: 10px;
+  background: linear-gradient(
+    180deg,
+    var(--bar) 0%,
+    color-mix(in srgb, var(--bar) 68%, #100403 32%) 100%
+  );
+  border-top: 1px solid rgba(233, 185, 90, 0.72);
+  box-shadow: 0 -8px 22px -6px color-mix(in srgb, var(--bar) 38%, transparent);
+  padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+}
+
+body.site .playnav button {
+  min-height: 48px;
+  border-radius: 12px;
+}
+
+body.site .playnav button:not(.primary) {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid rgba(233, 185, 90, 0.52);
+}
+
+body.site .playnav button.primary {
+  border-color: rgba(233, 185, 90, 0.82);
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 185, 90, 0.65),
+    0 4px 12px -4px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   7. Options & Answer States (.options, .ans, .on, .ok, .err)
+      Unmistakable green (correct) & red (wrong) in both themes + not colour alone
+   ========================================================================== */
+body.site .options {
+  display: grid;
+  gap: 10px;
+}
+
+body.site .options .ans {
+  margin-bottom: 0;
+}
+
+body.site .ans,
+body.quiz .ans {
+  position: relative;
+  min-height: 52px;
+  padding: 12px 14px;
+  gap: 12px;
+  border-radius: 12px;
+  font-size: 16.5px;
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 76%, #ffffff 24%);
+  border: 1.5px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--h, var(--fill)) 12%, transparent);
+  transition: transform 0.12s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+:root[data-theme=dark] body.site .ans,
+:root[data-theme=dark] body.quiz .ans {
+  background: color-mix(in srgb, var(--card) 74%, #000000 26%);
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 32%, var(--line));
+}
+
+body.site .ans:not(:disabled):hover,
+body.quiz .ans:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 58%, #e9b95a 42%);
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--h, var(--fill)) 24%, transparent);
+}
+
+/* Circular letter seal */
+body.site .ans i,
+body.quiz .ans i {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--h, var(--fill)) 11%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h, var(--fill)) 28%, transparent);
+}
+
+:root[data-theme=dark] body.site .ans i,
+:root[data-theme=dark] body.quiz .ans i {
+  background: color-mix(in srgb, var(--h, var(--fill)) 22%, var(--card));
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 42%, transparent);
+}
+
+body.site .ans span,
+body.quiz .ans span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Dim unchosen options slightly once locked so graded answers pop */
+body.site .ans:disabled:not(.ok):not(.err):not(.on),
+body.quiz .ans:disabled:not(.ok):not(.err):not(.on) {
+  opacity: 0.78;
+}
+
+/* Selected state (.on) — ungraded exam/test selection */
+body.site .ans.on,
+body.quiz .ans.on {
+  background: linear-gradient(180deg, var(--on-bg1), var(--on-bg2));
+  border: 2px solid var(--on-bd);
+  color: var(--on-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 5px 0 0 var(--on-bd),
+    0 5px 14px -6px color-mix(in srgb, var(--on-bd) 34%, transparent);
+}
+
+body.site .ans.on i,
+body.quiz .ans.on i {
+  background: linear-gradient(160deg, #227c67, #145345);
+  color: #ffffff;
+  border-color: rgba(233, 185, 90, 0.75);
+}
+
+body.site .ans.on::after {
+  content: "Đã chọn";
+  flex: none;
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--on-pill-bg);
+  color: var(--on-pill-ink);
+}
+
+body.quiz .ans.on em {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--on-pill-bg);
+  color: var(--on-pill-ink);
+}
+
+/* Correct state (.ok) — clearly green + solid border + solid check pill */
+body.site .ans.ok,
+body.quiz .ans.ok {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  border: 2px solid var(--ok-bd);
+  color: var(--ok-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 5px 0 0 var(--ok-bd),
+    0 5px 14px -6px color-mix(in srgb, var(--ok-bd) 34%, transparent);
+}
+
+body.site .ans.ok i,
+body.quiz .ans.ok i {
+  background: linear-gradient(160deg, #238055, #145436);
+  color: #ffffff;
+  border-color: rgba(233, 185, 90, 0.78);
+}
+
+body.site .ans.ok em,
+body.quiz .ans.ok em {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--ok-pill-bg);
+  color: var(--ok-pill-ink);
+  border: 1px solid color-mix(in srgb, var(--ok-bd) 75%, #e9b95a 25%);
+}
+
+body.site .ans.ok em::before {
+  content: "✓ ";
+}
+
+/* Wrong state (.err) — clearly red + dashed border + outlined cross pill */
+body.site .ans.err,
+body.quiz .ans.err {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  border: 2px dashed var(--err-bd);
+  color: var(--err-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 5px 0 0 var(--err-bd),
+    0 5px 14px -6px color-mix(in srgb, var(--err-bd) 32%, transparent);
+}
+
+body.site .ans.err i,
+body.quiz .ans.err i {
+  background: linear-gradient(160deg, #c23128, #871813);
+  color: #ffffff;
+  border-color: rgba(233, 185, 90, 0.65);
+}
+
+body.site .ans.err em,
+body.quiz .ans.err em {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--err-pill-bg);
+  color: var(--err-pill-ink);
+  border: 1.5px solid var(--err-bd);
+}
+
+body.site .ans.err em::before {
+  content: "✕ ";
+}
+
+/* ==========================================================================
+   8. Explanations (.explain.good / .explain.bad)
+   ========================================================================== */
+body.site .explain {
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 16px 0 10px;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+body.site .explain b {
+  font-size: 16.5px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+body.site .explain p {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+body.site .explain.good {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  border: 1px solid color-mix(in srgb, var(--ok-bd) 46%, transparent);
+  border-left: 5px solid var(--ok-bd);
+}
+
+body.site .explain.good b {
+  color: var(--ok-ink);
+}
+
+body.site .explain.good b::before {
+  content: "✓ ";
+}
+
+body.site .explain.bad {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  border: 1px solid color-mix(in srgb, var(--err-bd) 46%, transparent);
+  border-left: 5px solid var(--err-bd);
+}
+
+body.site .explain.bad b {
+  color: var(--err-ink);
+}
+
+body.site .explain.bad b::before {
+  content: "✕ ";
+}
+
+/* ==========================================================================
+   9. Question Navigator (.list, .nums, .num, .current, .flag)
+   ========================================================================== */
+body.site .list {
+  padding: 12px 16px;
+}
+
+body.site .list summary {
+  min-height: 46px;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--ink);
+  list-style: none;
+}
+
+body.site .list summary::-webkit-details-marker {
+  display: none;
+}
+
+body.site .list summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: solid var(--hue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease-out;
+}
+
+body.site .list[open] summary::after {
+  transform: rotate(225deg);
+}
+
+body.site .nums,
+body.quiz .nums {
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+  padding: 6px 4px;
+  margin-top: 10px;
+}
+
+body.site .num,
+body.quiz .num {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 78%, #ffffff 22%);
+  border: 1.5px solid color-mix(in srgb, var(--h, var(--fill)) 22%, var(--line));
+}
+
+:root[data-theme=dark] body.site .num,
+:root[data-theme=dark] body.quiz .num {
+  background: color-mix(in srgb, var(--card) 74%, #000000 26%);
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 32%, var(--line));
+}
+
+body.site .num.on,
+body.quiz .num.on {
+  background: linear-gradient(180deg, var(--on-bg1), var(--on-bg2));
+  border-color: var(--on-bd);
+  color: var(--on-ink);
+  font-weight: 700;
+}
+
+body.site .num.ok,
+body.quiz .num.ok {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  border: 2px solid var(--ok-bd);
+  color: var(--ok-ink);
+  box-shadow: inset 0 -3px 0 var(--ok-bd);
+}
+
+body.site .num.err,
+body.quiz .num.err {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  border: 2px dashed var(--err-bd);
+  color: var(--err-ink);
+}
+
+body.site .num.current,
+body.quiz .num.current {
+  outline: 2.5px solid #c68d22;
+  outline-offset: 2px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--h, var(--fill)) 34%, transparent);
+}
+
+:root[data-theme=dark] body.site .num.current,
+:root[data-theme=dark] body.quiz .num.current {
+  outline-color: #e9b95a;
+}
+
+body.quiz .flag::after {
+  width: 9px;
+  height: 9px;
+  top: 4px;
+  right: 4px;
+  background: #e9b95a;
+  border: 1.5px solid #6b4408;
+}
+
+/* ==========================================================================
+   10. Exam Blueprint Page (.plan)
+   ========================================================================== */
+body.site .plan {
+  padding: 11px 2px;
+  gap: 10px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--h, var(--fill)) 26%, var(--line));
+}
+
+body.site .plan:first-child {
+  padding-top: 2px;
+}
+
+body.site .plan:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+body.site .plan span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+body.site .plan span::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--h);
+  box-shadow: 0 0 0 1.5px rgba(233, 185, 90, 0.72);
+}
+
+body.site .plan b {
+  flex: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--h) 11%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--h) 26%, transparent);
+}
+
+:root[data-theme=dark] body.site .plan b {
+  background: color-mix(in srgb, var(--h) 22%, var(--card));
+  border-color: color-mix(in srgb, var(--h) 44%, transparent);
+}
+
+/* ==========================================================================
+   11. Result Page (.score, per-chapter breakdown) & .fix Review Cards
+   ========================================================================== */
+body.site[data-zone=quiz] .score {
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 16px 18px;
+  margin: 14px 0 18px;
+  border-radius: 16px;
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--card) 96%, #ffffff 4%),
+    color-mix(in srgb, var(--card) 86%, var(--z1) 14%)
+  );
+  border: 1px solid var(--gold-rim);
+  box-shadow:
+    inset 0 0 0 3px var(--card),
+    inset 0 0 0 4px var(--gold-rim-soft),
+    0 10px 24px -12px color-mix(in srgb, var(--fill) 30%, transparent);
+}
+
+:root[data-theme=dark] body.site[data-zone=quiz] .score {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--card) 94%, #ffffff 6%),
+    var(--card)
+  );
+}
+
+body.site .score b,
+body.quiz .score b {
+  font: 700 66px/1.02 Charm, serif;
+  color: var(--red);
+  margin-right: 4px;
+}
+
+:root[data-theme=dark] body.site .score b,
+:root[data-theme=dark] body.quiz .score b {
+  color: #f2c46d;
+}
+
+/* Per-chapter score breakdown rows inside result card */
+body.site[data-zone=quiz] .card > div[class*=hue-] {
+  padding: 9px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--h) 22%, var(--line));
+}
+
+body.site[data-zone=quiz] .card > div[class*=hue-]:first-child {
+  padding-top: 2px;
+}
+
+body.site[data-zone=quiz] .card > div[class*=hue-]:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+body.site[data-zone=quiz] .card > div[class*=hue-] .row b {
+  color: var(--hue);
+  font-size: 16px;
+}
+
+body.site[data-zone=quiz] .card > div[class*=hue-] .row span {
+  font-size: 14.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+body.site[data-zone=quiz] .card > div[class*=hue-] .bar {
+  margin: 8px 0 2px;
+}
+
+/* Wrong-answer review (.fix) cards */
+body.site .card.fix {
+  border-left: 5px solid var(--h, var(--fill));
+}
+
+body.site .fix h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+body.site .fix p.err,
+body.site .fix p.ok {
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+body.site .fix p.err {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  color: var(--err-ink);
+  border: 1px dashed color-mix(in srgb, var(--err-bd) 55%, transparent);
+  border-left: 4px solid var(--err-bd);
+}
+
+body.site .fix p.err::before {
+  content: "✕ ";
+}
+
+body.site .fix p.ok {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  color: var(--ok-ink);
+  border: 1px solid color-mix(in srgb, var(--ok-bd) 50%, transparent);
+  border-left: 4px solid var(--ok-bd);
+}
+
+body.site .fix p.ok::before {
+  content: "✓ ";
+}
+
+body.site .fix p:last-child:not(.err):not(.ok) {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   12. Drill Page (#kind select & #drill)
+   ========================================================================== */
+body.site label[for=kind] {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hue);
+  margin: 14px 0 6px;
+}
+
+body.site #kind,
+body.quiz .panel select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 50px;
+  padding: 11px 42px 11px 14px;
+  border-radius: 12px;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background:
+    var(--select-arrow) no-repeat right 14px center / 16px 16px,
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, #ffffff 4%), var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--h, var(--fill)) 38%, var(--line));
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--h, var(--fill)) 24%, transparent);
+}
+
+:root[data-theme=dark] body.site #kind,
+:root[data-theme=dark] body.quiz .panel select {
+  background:
+    var(--select-arrow) no-repeat right 14px center / 16px 16px,
+    color-mix(in srgb, var(--card) 86%, #000000 14%);
+  border-color: color-mix(in srgb, var(--h, var(--fill)) 48%, var(--line));
+}
+
+body.site #drill .card {
+  margin-top: 16px;
+}
+
+body.site #drill .full {
+  margin-top: 16px;
+  min-height: 48px;
+}
+
+/* ==========================================================================
+   13. Dialog Modal (confirmations across exam & quiz)
+   ========================================================================== */
+dialog {
+  width: calc(100vw - 32px);
+  max-width: 430px;
+  padding: 24px 22px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(233, 185, 90, 0.72);
+  border-top: 4px solid var(--fill);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 96%, #ffffff 4%),
+    color-mix(in srgb, var(--card) 92%, var(--z1) 8%)
+  );
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 185, 90, 0.28),
+    0 22px 48px -12px rgba(24, 10, 6, 0.52);
+}
+
+:root[data-theme=dark] dialog {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 94%, #ffffff 6%),
+    var(--card)
+  );
+}
+
+dialog::backdrop {
+  background: rgba(24, 10, 8, 0.64);
+}
+
+dialog h2 {
+  font: 700 30px/1.25 Charm, serif;
+  color: var(--red);
+  margin: 0 0 10px;
+}
+
+dialog p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+dialog .row {
+  gap: 10px;
+}
+
+dialog .row button {
+  flex: 1 1 0;
+}
+
+/* ==========================================================================
+   14. body.quiz Parity (js/quiz.js: .hero, .panel, .nav, .modes, .picks, .feedback)
+   ========================================================================== */
+body.quiz .hero {
+  border-radius: 20px;
+  padding: 16px 18px 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 96%, #ffffff 4%),
+    color-mix(in srgb, var(--card) 90%, var(--z1) 10%)
+  );
+  border: 1px solid color-mix(in srgb, var(--fill) 28%, var(--line));
+  box-shadow:
+    inset 0 0 0 1px var(--gold-rim-soft),
+    0 12px 28px -12px color-mix(in srgb, var(--fill) 30%, transparent);
+}
+
+:root[data-theme=dark] body.quiz .hero {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 95%, #ffffff 5%), var(--card));
+  border-color: color-mix(in srgb, var(--fill) 42%, var(--line));
+}
+
+body.quiz .hero .sub {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+body.quiz .hero .score {
+  margin: 4px 0 8px;
+}
+
+body.quiz .hero p:last-child {
+  margin-bottom: 0;
+}
+
+body.quiz .panel.resume {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--gold-soft) 78%, var(--card) 22%),
+    color-mix(in srgb, var(--gold-soft) 92%, var(--z1) 8%)
+  );
+  border: 1px solid var(--gold-rim);
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 185, 90, 0.35),
+    0 8px 20px -10px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+body.quiz .modes .mode {
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: color-mix(in srgb, var(--card) 80%, #ffffff 20%);
+  border: 1.5px solid color-mix(in srgb, var(--fill) 22%, var(--line));
+}
+
+:root[data-theme=dark] body.quiz .modes .mode {
+  background: color-mix(in srgb, var(--card) 76%, #000000 24%);
+}
+
+body.quiz .modes .mode.on {
+  background: linear-gradient(180deg, var(--on-bg1), var(--on-bg2));
+  border: 2px solid var(--on-bd);
+  color: var(--on-ink);
+  box-shadow: inset 4px 0 0 var(--on-bd);
+}
+
+body.quiz .modes .mode.on small {
+  color: var(--on-ink);
+  opacity: 0.88;
+}
+
+body.quiz .picks button,
+body.quiz .panel .small {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 15px;
+}
+
+body.quiz .picks button.on {
+  background: linear-gradient(180deg, var(--on-bg1), var(--on-bg2));
+  border: 1.5px solid var(--on-bd);
+  color: var(--on-ink);
+  font-weight: 700;
+}
+
+body.quiz .panel input:not([type=range],[type=checkbox]) {
+  border-radius: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--fill) 32%, var(--line));
+}
+
+body.quiz .panel .stats {
+  gap: 8px;
+}
+
+body.quiz .panel .stats > div {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fill) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--fill) 16%, transparent);
+}
+
+body.quiz .panel .stats b {
+  color: var(--red);
+}
+
+body.quiz .panel .topic {
+  min-height: 46px;
+  padding: 10px 4px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--fill) 22%, var(--line));
+}
+
+body.quiz .panel .topic:last-child {
+  border-bottom: 0;
+}
+
+body.quiz .panel .topic small {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--fill) 10%, var(--card));
+}
+
+body.quiz .panel .book {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold-soft) 90%, #ffffff 10%), var(--gold-soft));
+  border: 1.5px solid #c98f24;
+  color: var(--gold);
+}
+
+:root[data-theme=dark] body.quiz .panel .book {
+  background: linear-gradient(180deg, #4b381e, #3b2b16);
+  border-color: #e9b95a;
+  color: #f4cc7b;
+}
+
+body.quiz .qtop {
+  margin-bottom: 14px;
+}
+
+body.quiz .qtop .sub {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--fill) 24%, var(--line));
+}
+
+body.quiz .fig {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--fill) 20%, var(--line));
+}
+
+body.quiz .bytes span {
+  border: 1px solid rgba(233, 185, 90, 0.35);
+  border-radius: 7px;
+}
+
+/* Feedback & per-option breakdown on body.quiz */
+body.quiz .verdict {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--fill) 24%, var(--line));
+  background: color-mix(in srgb, var(--card) 84%, var(--z1) 16%);
+  margin: 18px 0 14px;
+}
+
+body.quiz .verdict:has(.goodtext) {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  border-color: var(--ok-bd);
+  border-left: 5px solid var(--ok-bd);
+  color: var(--ok-ink);
+}
+
+body.quiz .verdict:has(.warn) {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  border-color: var(--err-bd);
+  border-left: 5px solid var(--err-bd);
+  color: var(--err-ink);
+}
+
+body.quiz .verdict .goodtext {
+  color: var(--ok-ink);
+}
+
+body.quiz .verdict .goodtext::before {
+  content: "✓ ";
+}
+
+body.quiz .verdict .warn {
+  color: var(--err-ink);
+}
+
+body.quiz .verdict .warn::before {
+  content: "✕ ";
+}
+
+body.quiz .why {
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--card) 88%, var(--z1) 12%);
+}
+
+body.quiz .why.goodchoice {
+  background: linear-gradient(180deg, var(--ok-bg1), var(--ok-bg2));
+  border-color: color-mix(in srgb, var(--ok-bd) 50%, transparent);
+  border-left: 4px solid var(--ok-bd);
+}
+
+body.quiz .why.goodchoice .whyline,
+body.quiz .why.goodchoice .reason b {
+  color: var(--ok-ink);
+}
+
+body.quiz .why.myerror {
+  background: linear-gradient(180deg, var(--err-bg1), var(--err-bg2));
+  border-color: color-mix(in srgb, var(--err-bd) 50%, transparent);
+  border-left: 4px solid var(--err-bd);
+}
+
+body.quiz .why.myerror .whyline,
+body.quiz .why.myerror .reason b {
+  color: var(--err-ink);
+}
+
+body.quiz .pitfall {
+  border-radius: 14px;
+  border: 1px solid rgba(233, 185, 90, 0.55);
+  border-left: 4px solid #c98f24;
+}
+
+/* Sticky bottom navigation inside body.quiz .panel */
+body.quiz .nav {
+  gap: 8px;
+  border-top: 1px solid var(--gold-rim);
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 94%, var(--z1) 6%),
+    var(--card)
+  );
+  box-shadow: 0 -8px 20px -10px color-mix(in srgb, var(--fill) 24%, transparent);
+}
+
+body.quiz .nav button {
+  min-height: 48px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+
+body.quiz .nav .quiet {
+  flex: 0 1 auto;
+  color: var(--muted);
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  background: transparent;
+}
+
+/* ==========================================================================
+   15. Responsive Polish & Reduced Motion
+   ========================================================================== */
+@media (min-width: 620px) {
+  body.site .play .playnav {
+    border-radius: 16px;
+    border: 1px solid rgba(233, 185, 90, 0.68);
+    margin: 14px 0 18px;
+  }
+
+  body.site .play .question,
+  body.site #drill .question {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.site[data-zone=quiz] *,
+  body.site[data-zone=on] *,
+  body.quiz *,
+  dialog * {
+    transition: none !important;
+  }
+}
+@media(min-width:900px){.wrap.play{max-width:800px}}

@@ -1,5 +1,5 @@
 // Network first (3 s), then the saved copy, so the site opens offline and still updates.
-const C = 'scada-3';
+const C = 'scada-4';
 const FILES = ['./', 'index.html', 'quiz.html', 'css/style.css', 'css/polish.css', 'manifest.webmanifest', ...['common', 'content', 'lessons', 'labs', 'app', 'bank', 'quiz'].map(f => `js/${f}.js`),
   ...['co-giao-doc', 'co-giao-ngang', 'khu-lab', 'khu-quiz', 'khu-sheet', 'khu-on', 'm1-io', 'm2-modbus', 'm3-opc', 'm4-scale', 'm5-alarm', 'm6-trend', 'm7-cicode', 'm8-pid', 'm9-dnp', 'drill', 'exam', 'quiz'].map(f => `assets/${f}.webp`), 'assets/icon-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting())));
