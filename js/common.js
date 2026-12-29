@@ -7,7 +7,7 @@
   const apply = () => {
     const dark = (saved() || (mq.matches ? 'dark' : 'light')) === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
-    meta.content = dark ? '#1e1613' : '#e9eee6';
+    meta.content = dark ? '#2b1310' : '#8e1b17';
     const b = document.getElementById('theme');
     if (b) b.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
   };

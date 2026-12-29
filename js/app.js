@@ -23,6 +23,13 @@ const isRead = n => state.read.includes(n);
 const pic = (name, alt = '', cls = '') => `<img class="${cls}" src="assets/${name}.webp" alt="${alt}" width="1100" height="619" loading="lazy" decoding="async">`;
 const progress = ids => `${ids.filter(isRead).length}/${ids.length} bài`;
 
+const zoneHero = (img, title, text, alt) => `<section class="zone-hero"><img src="assets/${img}.webp" alt="${alt}" width="1000" height="1333" fetchpriority="high"><div><h1>${title}</h1><p>${text}</p></div></section>`;
+const zones = [
+  ['lab', '#/lab', 'khu-lab', 'Mô phỏng', 'Đổi số, xem kết quả'],
+  ['quiz', 'quiz.html', 'khu-quiz', 'Trắc nghiệm', '280 câu có giải thích'],
+  ['sheet', '#/cong-thuc', 'khu-sheet', 'Công thức', 'Che đáp án, tự kiểm'],
+  ['on', '#/on', 'khu-on', 'Ôn chỗ dễ nhầm', 'Gom các câu làm sai']];
+
 function countdown() {
   const ms = new Date('2026-12-30T09:30:00+07:00') - Date.now();
   if (ms <= 0) return '';
@@ -45,12 +52,13 @@ function home() {
   <section class="wrap">
     <div class="pearls" role="img" aria-label="Đã học ${state.read.length} trên 35 bài">${L.map((_, i) => `<i class="${isRead(i + 1) ? 'on' : ''}"></i>`).join('')}</div>
     <p class="muted center">${state.read.length ? `Đã học ${state.read.length} trên 35 bài.` : 'Mỗi bài học xong, một viên ngọc sáng lên.'}</p>
+    <h2>Hôm nay học gì?</h2>
+    <div class="zones">${zones.map(([z, h, img, t, d]) => `<a class="zone z-${z}" href="${h}">${pic(img)}<span><b>${t}</b>${d}</span></a>`).join('')}</div>
     <h2>Tám chương cần ôn</h2>
     <div class="chapters">${modules.map((m, i) => `
       <article class="chapter hue-${m.hue}"><a class="cover" href="#/bai/${m.ids.find(n => !isRead(n)) || m.ids[0]}">${pic(m.img)}<h3>${m.title}</h3></a>
       <p>${m.d}</p>
       <div class="links"><a href="#/bai/${m.ids.find(n => !isRead(n)) || m.ids[0]}">Học<small>${progress(m.ids)}</small></a><a href="#/lab/${m.lab}">Mô phỏng<small>thử số liệu</small></a><a href="quiz.html?topic=${i}">Trắc nghiệm<small>${counts[i]} câu</small></a></div></article>`).join('')}</div>
-    <a class="feature" href="#/on">${pic('ho-lieu')}<div><h2>Ôn chỗ dễ nhầm</h2><p>Năm ý DNP3 hay lẫn và những câu bạn từng làm sai.</p></div></a>
     <p class="muted fine">Tổng hợp từ tài liệu môn EE3071, bản ôn HK241 của Trần Gia Quân Huy, báo cáo ôn tập 42 trang và ngân hàng 280 câu. Số câu của đề thi thật chưa được xác nhận. <a href="#/bai/35">Xem danh mục nguồn</a></p>
   </section>`;
 }
@@ -122,9 +130,10 @@ function lesson(n) {
 
 function lab(id) {
   const def = labDefs.find(d => d[0] === id) || labDefs[0], m = modules[def[2]];
-  app.innerHTML = `<section class="wrap labs hue-${m.hue}"><h1>Mô phỏng</h1><p class="muted">Đổi tham số, xem kết quả, rồi tự giải lại trên giấy.</p>
+  app.innerHTML = `${zoneHero('khu-lab', 'Mô phỏng', 'Đổi tham số, xem kết quả, rồi tự giải lại trên giấy.', 'Cô giáo áo trắng múa trong phòng đèn lồng')}<section class="wrap labs hue-${m.hue}">
   <nav class="labnav" aria-label="Chọn bài mô phỏng">${labDefs.map(([k, n]) => `<a href="#/lab/${k}" ${k === def[0] ? 'aria-current="true"' : ''}>${n}</a>`).join('')}</nav>
-  ${pic(m.img, '', 'banner')}<div id="labBody"></div>
+  <div id="labBody"></div>
+  ${pic(m.img, '', 'banner')}
   <p><a href="#/bai/${m.ids[0]}">Đọc lại lý thuyết: ${m.title}</a></p></section>`;
   ({ modbus, opc, dnp, scale, alarm, io, trend, cicode, pid })[def[0]]();
   const on = document.querySelector('.labnav [aria-current]'), bar = on.parentElement;
@@ -139,7 +148,7 @@ const wrongs = [
   ['Deadband', 'Quyết định thay đổi nào đủ lớn để tạo sự kiện analog. Count và timeout quyết định lúc gửi.', 'Deadband quyết định gì?', ['Cổng TCP', 'Ngưỡng tạo sự kiện', 'Timeout'], 1]];
 function review() {
   let bad = 0; try { bad = Object.values(JSON.parse(localStorage.getItem('EE3071_SCADA_280_v2')).seen).filter(v => v === false).length } catch {}
-  app.innerHTML = `<section class="wrap hue-red"><h1>Ôn chỗ dễ nhầm</h1>${pic('ho-lieu', '', 'banner')}
+  app.innerHTML = `${zoneHero('khu-on', 'Ôn chỗ dễ nhầm', 'Năm ý DNP3 hay lẫn và những câu bạn từng làm sai.', 'Cô giáo áo tím ngồi trên bãi cỏ bên hồ')}<section class="wrap hue-lilac">
   <div class="card"><h2>${bad ? 'Bạn còn ' + bad + ' câu làm sai' : 'Chưa có câu sai nào'}</h2><p>${bad ? 'Làm lại đến khi đúng thì câu đó rời danh sách.' : 'Câu trả lời sai ở phần trắc nghiệm sẽ gom về đây.'}</p><a class="btn primary" href="quiz.html${bad ? '?src=wrong' : ''}">${bad ? 'Làm lại câu sai' : 'Làm trắc nghiệm'}</a></div>
   <h2>Năm ý DNP3 hay lẫn</h2><div class="two">${wrongs.map((w, i) => `<div class="card"><h3>${w[2]}</h3><div class="stack">${w[3].map((o, j) => btn(o, `recheck(${i},${j},this)`, 'opt')).join('')}</div><p id="rev${i}" role="status"></p></div>`).join('')}</div>
   <p><a class="btn" href="#/lab/dnp">Mở mô phỏng DNP3</a></p></section>`;
@@ -151,7 +160,7 @@ function recheck(i, j, b) {
 }
 
 function sheet() {
-  app.innerHTML = `<section class="wrap hue-jade"><h1>Phiếu công thức</h1>${pic('m2-modbus', '', 'banner')}
+  app.innerHTML = `${zoneHero('khu-sheet', 'Phiếu công thức', 'Xem nhanh trước giờ thi, che đáp án để tự kiểm.', 'Cô giáo áo vàng xanh điều khiển dòng nước bên hồ')}<section class="wrap hue-jade">
   <h2>Độ dài khung Modbus</h2><pre>ADU RTU     = PDU + 3
 ADU TCP     = PDU + 7
 MBAP Length = PDU + 1
@@ -170,6 +179,7 @@ function route(first) {
   const [p, a] = location.hash.replace(/^#\/?/, '').split('/');
   const tab = { bai: 'learn', lab: 'lab', 'cong-thuc': 'sheet' }[p] || 'home';
   document.querySelectorAll('[data-tab]').forEach(t => t.dataset.tab === tab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+  document.body.dataset.zone = { bai: 'learn', lab: 'lab', 'cong-thuc': 'sheet', on: 'on' }[p] || 'home';
   const n = +a;
   if (p === 'bai') n >= 1 && n <= 35 && Number.isInteger(n) ? lesson(n) : lessonList();
   else if (p === 'lab') lab(a || 'modbus');
@@ -178,7 +188,7 @@ function route(first) {
   else home();
   const h = app.querySelector('h1');
   document.title = (h && tab !== 'home' ? h.textContent + ' · ' : '') + 'Học SCADA EE3071';
-  scrollTo(0, 0);
+  if (!(p === 'lab' && a)) scrollTo(0, 0); else document.querySelector('.labnav').scrollIntoView();
   if (first !== true) app.focus({ preventScroll: true });
 }
 addEventListener('hashchange', route);

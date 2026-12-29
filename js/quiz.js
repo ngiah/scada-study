@@ -20,7 +20,7 @@ function home(){
  view='home';only=false;
  let n=pool().length,seen=Object.keys(db.seen).length,bad=pool('wrong','all').length,stars=pool('marked','all').length;
  el('actions').innerHTML='';
- root.innerHTML=`<section class="hero"><img class="banner" src="assets/quiz.webp" width="1100" height="619" alt=""><h1>Trắc nghiệm</h1><p class="muted">280 câu, 8 chủ đề, có giải thích cho cả 4 lựa chọn.</p></section>
+ root.innerHTML=`<section class="zone-hero"><img src="assets/khu-quiz.webp" width="1000" height="1333" alt="Cô giáo áo đỏ điều khiển dòng nước bên hồ" fetchpriority="high"><div><h1>Trắc nghiệm</h1><p>280 câu, 8 chủ đề, có giải thích cho cả 4 lựa chọn.</p></div></section>
  ${run?`<section class="panel resume row"><div><b>${run.name} đang làm</b><div class="sub">${done(run)} / ${run.ids.length} câu đã chọn ${run.until?' · Đồng hồ vẫn chạy':''}</div></div><button class="primary" onclick="resume()">Làm tiếp</button></section>`:''}
  <div class="cols"><div class="stack"><section class="panel"><h2>Chọn cách học</h2>
  <div class="modes"><button class="mode ${mode==='learn'?'on':''}" onclick="choose('learn')">Luyện tập<small>Giải thích A–D ngay khi chọn</small></button><button class="mode ${mode==='test'?'on':''}" onclick="choose('test')">Kiểm tra<small>Chấm điểm khi nộp bài</small></button></div>

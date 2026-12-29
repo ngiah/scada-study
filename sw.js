@@ -1,7 +1,7 @@
 // Network first (3 s), then the saved copy, so the site opens offline and still updates.
-const C = 'scada-1';
+const C = 'scada-2';
 const FILES = ['./', 'index.html', 'quiz.html', 'css/style.css', 'manifest.webmanifest', ...['common', 'lessons', 'labs', 'app', 'bank', 'quiz'].map(f => `js/${f}.js`),
-  ...['co-giao-doc', 'co-giao-ngang', 'ho-lieu', 'm1-io', 'm2-modbus', 'm3-opc', 'm4-scale', 'm5-alarm', 'm6-trend', 'm7-cicode', 'm8-pid', 'quiz'].map(f => `assets/${f}.webp`), 'assets/icon-180.png'];
+  ...['co-giao-doc', 'co-giao-ngang', 'khu-lab', 'khu-quiz', 'khu-sheet', 'khu-on', 'm1-io', 'm2-modbus', 'm3-opc', 'm4-scale', 'm5-alarm', 'm6-trend', 'm7-cicode', 'm8-pid', 'quiz'].map(f => `assets/${f}.webp`), 'assets/icon-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('scada-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
