@@ -3631,3 +3631,47 @@ body.quiz .nav .quiet {
   }
 }
 @media(min-width:900px){.wrap.play{max-width:800px}}
+
+/* ===== Pictures are never cut: phones show the full portrait, wide screens hang it like a scroll ===== */
+.zone-hero img,.intro img{height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.intro-text{margin-top:-92px}
+/* thumbnails follow the teacher, who stands left in some scenes and right in others */
+body.site :is(.stop,.topic,.mode2) img[src*="/m"]{object-position:5% 20%}
+body.site :is(.stop,.topic,.mode2) img:is([src*="/m1-"]){object-position:0 20%}
+body.site :is(.stop,.topic,.mode2) img:is([src*="/m4-"],[src*="/m6-"],[src*="/m7-"],[src*="/drill"],[src*="/exam"]){object-position:14% 20%}
+body.site :is(.stop,.topic,.mode2) img[src*="/m2-"]{object-position:94% 20%}
+body.site :is(.stop,.topic,.mode2) img[src*="/m5-"]{object-position:100% 20%}
+
+@media(min-width:700px){
+  body .zone-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;max-width:none;margin:0;border-radius:0;
+    padding:30px max(28px,calc(50% - 516px));background:radial-gradient(120% 130% at 85% 40%,color-mix(in srgb,var(--fill) 82%,#ffd98a),var(--bar) 62%)}
+  body .zone-hero::after{content:none}
+  body .zone-hero img{order:2;width:auto;height:min(600px,calc(100vh - 150px));min-height:340px;border:6px solid var(--wood);outline:1.5px solid #e9b95a;outline-offset:-10px;border-radius:14px;box-shadow:0 14px 34px #0007}
+  body .zone-hero div{position:static}
+  body .zone-hero h1{font-size:clamp(54px,7vw,84px);color:#ffe2a6}
+  body .zone-hero p{font-size:20px;max-width:30ch}
+  body.quiz .zone-hero{margin:0 0 22px;border-radius:20px;padding:26px 34px}
+  .wrap:has(>.banner):not(:has(>.modes2)){max-width:800px}
+  .wrap>.banner,.hero>.banner{aspect-ratio:16/9!important;object-position:center!important}
+  .mode2 img,body.site .modes2 .mode2 img{aspect-ratio:16/9}
+  .stop img,body.site .path .stop img{width:150px}
+}
+@media(min-width:700px) and (max-width:899px){
+  .intro{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:28px;padding:28px}
+  .intro img{border-radius:16px}
+  .intro picture::after{content:none}
+  .intro-text{margin:0;padding:0}
+}
+@media(min-width:900px){
+  /* whole 16:9 classroom, as tall as the window allows, melting into the wall colour at both sides */
+  .intro{max-width:none;background:#3a1a12}
+  .intro picture{width:min(100%,calc((100vh - 64px)*1.7787));max-width:1700px;margin:0 0 0 auto}
+  .intro img{height:auto;aspect-ratio:1800/1012;object-fit:contain}
+  .intro picture::after{inset:0;height:auto;background:linear-gradient(90deg,#3a1a12 0,#3a1a12d9 14%,#3a1a1299 27%,transparent 42%)}
+  .intro-text{margin:0;left:max(28px,4vw);bottom:clamp(24px,7vh,80px);width:min(370px,31vw)}
+  .intro h1,:root[data-theme=dark] .intro h1{font-size:clamp(52px,5.6vw,84px)}
+}
+@media(min-width:1912px){.intro picture{margin:0 auto}.intro picture::after{background:linear-gradient(90deg,#3a1a12 0,#3a1a12b3 18%,transparent 42%,transparent 93%,#3a1a12)}.intro-text{left:calc(50% - 800px)}}
+.zone-hero p{margin-top:10px}
+@media(min-width:700px){body .zone-hero p{margin-top:20px}}
+@media(min-width:620px) and (max-width:899px){.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
